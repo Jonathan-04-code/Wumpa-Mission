@@ -235,6 +235,54 @@ body[data-screen="welcome"] #topbar,body[data-screen="final"] #topbar{visibility
 .hubcap{position:absolute;z-index:2;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);border-radius:50%;
   background:var(--sun);border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:clamp(20px,7vw,30px)}
 
+/* ---------- v2: más interacción ---------- */
+.tiko-btn{flex:none;display:block;border-radius:20px}
+.tiko-btn.boing .tiko{animation:boing .5s}
+@keyframes boing{30%{transform:translateY(-18px) rotate(-10deg) scale(1.08)}60%{transform:translateY(0) rotate(8deg) scale(.95)}}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.badge{width:48px;height:48px;min-height:0;aspect-ratio:auto;flex:none}
+.overlay p b{color:var(--sun)}
+
+.crate .crack{position:absolute;z-index:2;top:0;left:0;right:0;bottom:0;display:none;
+  background:linear-gradient(115deg,transparent 46%,var(--ink) 47% 50%,transparent 51%),linear-gradient(60deg,transparent 30%,var(--ink) 31% 33.5%,transparent 34.5%)}
+.crate.cracked .crack{display:block}
+.crate.cracked .knot{transform:translate(-50%,-50%) rotate(-16deg)}
+.crate.hit{animation:hit .3s}
+@keyframes hit{20%{transform:translateX(-7px) rotate(-6deg)}50%{transform:translateX(7px) rotate(6deg)}80%{transform:translateX(-4px)}}
+.crate.open .crack{display:none}
+.chest{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;max-width:420px;padding:10px 16px 14px;
+  background:linear-gradient(#ffe27a,#ffb42e);border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);
+  animation:pop .5s, pulse 1.2s .5s ease-in-out infinite}
+.chest b{font-family:var(--title);font-weight:400;font-size:20px;letter-spacing:1px}
+.chest small{font-size:13px}
+.chest-ico{font-size:34px;line-height:1}
+.chest-bar{width:70%;height:14px;border:3px solid var(--ink);border-radius:8px;background:rgba(23,50,58,.25);overflow:hidden;margin-top:4px}
+.chest-bar i{display:block;height:100%;width:0;background:var(--berry);transition:width .15s}
+.chest.hit{animation:hit .25s}
+.chest.open{animation:none;background:var(--cream)}
+
+.mask-zone{width:min(84vw,330px);height:min(84vw,330px);padding:0;flex:none}
+.mask-zone .rays{width:100%;height:100%}
+.mask-zone .halo{width:80%;height:80%}
+#mask{width:44%}
+.baddie{position:absolute;z-index:4;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--title);font-size:11px;line-height:1;color:#fff;text-align:center;background:#8a5cf0;
+  border:3px solid var(--ink);border-radius:50% 44% 52% 46%;box-shadow:0 4px 0 var(--ink);will-change:transform}
+.baddie span{font-size:20px;line-height:1.15}
+.baddie:nth-of-type(odd){background:#e0508a}
+.mask-zone::after{content:"";position:absolute;left:50%;top:50%;width:30%;height:30%;margin:-15% 0 0 -15%;border-radius:50%;
+  border:6px solid #fff3a8;opacity:0;pointer-events:none}
+.mask-zone.wave::after{animation:wave .9s ease-out}
+@keyframes wave{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(4.2)}}
+
+#wheel{transition:none;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wheel-zone{margin-top:14px}
+.album{display:flex;gap:8px;justify-content:center}
+.slot{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:50%;
+  background:rgba(23,50,58,.3);border:3px dashed rgba(255,255,255,.6);filter:grayscale(1);opacity:.6}
+.slot.on{background:var(--cream);border:3px solid var(--ink);filter:none;opacity:1;box-shadow:0 3px 0 var(--ink)}
+
 /* ---------- Final ---------- */
 #s-final .wrap{margin:auto;gap:14px}
 .trophy{font-size:84px;line-height:1;animation:trophy 1s cubic-bezier(.2,1.5,.4,1) both, bob 2.4s 1s ease-in-out infinite}
@@ -301,20 +349,20 @@ body[data-screen="welcome"] #topbar,body[data-screen="final"] #topbar{visibility
   <section class="screen" id="s-hub">
     <div class="wrap">
       <div class="hub-hero">
-        <div data-tiko></div>
+        <button class="tiko-btn" id="tikoBtn" aria-label="Tiko" data-tiko></button>
         <p class="bubble" id="hubBubble">¡Hola! Soy Tiko. Elige una isla y vamos a por esas sonrisas.</p>
       </div>
       <div class="islands">
-        <button class="island" data-go="g1"><span class="lvl">1</span><span class="stamp">✔ ¡Hecho!</span><span class="ico">🍓</span><b>Recolecta sonrisas</b><small>Plataformas · 2 niveles</small></button>
-        <button class="island" data-go="g2"><span class="lvl">2</span><span class="stamp">✔ ¡Hecho!</span><span class="ico">🎁</span><b>Cajas sorpresa</b><small>¿Qué habrá dentro?</small></button>
-        <button class="island" data-go="g3"><span class="lvl">3</span><span class="stamp">✔ ¡Hecho!</span><span class="ico">🥭</span><b>El poder de la máscara</b><small>Magia protectora</small></button>
-        <button class="island" data-go="g4"><span class="lvl">4</span><span class="stamp">✔ ¡Hecho!</span><span class="ico">🎡</span><b>Giro de la suerte</b><small>Tienta a la ruleta</small></button>
+        <button class="island" data-go="g1"><span class="lvl">1</span><span class="stamp">✔ ¡Hecho!</span><span class="ico">🍓</span><b>Recolecta sonrisas</b><small>3 niveles y un jefe final</small></button>
+        <button class="island" data-go="g2"><span class="lvl">2</span><span class="stamp">✔ ¡Hecho!</span><span class="ico">🎁</span><b>Cajas sorpresa</b><small>Rómpelas a golpes</small></button>
+        <button class="island" data-go="g3"><span class="lvl">3</span><span class="stamp">✔ ¡Hecho!</span><span class="ico">🥭</span><b>El poder de la máscara</b><small>Revienta malestares</small></button>
+        <button class="island" data-go="g4"><span class="lvl">4</span><span class="stamp">✔ ¡Hecho!</span><span class="ico">🎡</span><b>Giro de la suerte</b><small>Lánzala con el dedo</small></button>
       </div>
       <button class="btn big" id="finalBtn" hidden>🏆 VER EL FINAL</button>
       <div class="card">
         <h3>Insignias</h3>
         <div class="badges" id="badges"></div>
-        <p id="badgeName">Completa los retos para desbloquearlas.</p>
+        <p id="badgeName">Completa los retos para desbloquearlas. Hay dos escondidas.</p>
       </div>
     </div>
   </section>
@@ -325,20 +373,20 @@ body[data-screen="welcome"] #topbar,body[data-screen="final"] #topbar{visibility
       <div class="ghead"><button class="back" data-hub>← Mapa</button><h2 class="title">Recolecta sonrisas</h2></div>
       <div id="arena">
         <canvas id="g1cv"></canvas>
-        <div class="chip" id="g1count">🍎 <span id="g1n">0</span>/<span id="g1tot">0</span> · Nivel <span id="g1lvl">1</span>/2</div>
+        <div class="chip" id="g1count">🍎 <span id="g1n">0</span>/<span id="g1tot">0</span> · Nivel <span id="g1lvl">1</span>/3</div>
         <div id="g1msg"></div>
         <div class="overlay" id="g1start">
           <h3>¡Aventura saludable!</h3>
-          <p>Corre y salta para recoger frutas 🍎, medicinas 💊 y cosas saludables 💧. Sáltales encima a los gérmenes y llega al banderín. Son 2 niveles y aquí no se pierde.</p>
+          <p>Recoge frutas 🍎, medicinas 💊 y cosas saludables 💧. Pulsa SALTAR en el aire para un <b>doble salto</b>, golpea los bloques ★ desde abajo, usa los muelles y pisa a los gérmenes. Al final te espera el Rey Resfriado 👑. Aquí no se pierde.</p>
           <button class="btn big" id="g1play">¡JUGAR!</button>
         </div>
         <div class="overlay" id="g1mid" hidden>
-          <h3>¡Nivel 1 superado! 🌴</h3>
+          <h3 id="g1midTitle">¡Nivel superado!</h3>
           <p id="g1midTxt"></p>
-          <button class="btn big" id="g1next">NIVEL 2 ▶</button>
+          <button class="btn big" id="g1next">SIGUIENTE ▶</button>
         </div>
         <div class="overlay" id="g1end" hidden>
-          <h3>¡Sonrisas recuperadas! 🎉</h3>
+          <h3>¡El Rey Resfriado ha caído! 🎉</h3>
           <p id="g1endTxt"></p>
           <div class="row"><button class="btn green" id="g1again">🔄 Repetir</button><button class="btn" data-hub>🗺️ Mapa</button></div>
         </div>
@@ -354,9 +402,10 @@ body[data-screen="welcome"] #topbar,body[data-screen="final"] #topbar{visibility
   <section class="screen" id="s-g2">
     <div class="wrap">
       <div class="ghead"><button class="back" data-hub>← Mapa</button><h2 class="title">Cajas sorpresa</h2></div>
-      <p class="hint" id="g2hint">Toca una caja. Abre 3 para superar el reto.</p>
+      <p class="hint" id="g2hint">Cada caja aguanta 2 golpes. Abre 3 para superar el reto.</p>
       <div class="crates" id="crates"></div>
-      <div class="card reveal" id="reveal"><p>Cada caja esconde algo distinto… 👀</p></div>
+      <button class="chest" id="chest" hidden><span class="chest-ico">👑</span><b>COFRE DORADO</b><small id="chestTxt">¡Dale 5 golpes para abrirlo!</small><span class="chest-bar"><i id="chestBar"></i></span></button>
+      <div class="card reveal" id="reveal"><p>Cada caja esconde algo distinto… y una de ellas no se está quieta. 👀</p></div>
       <div class="row"><button class="btn green" id="g2again">🔄 Nuevas cajas</button></div>
     </div>
   </section>
@@ -365,11 +414,11 @@ body[data-screen="welcome"] #topbar,body[data-screen="final"] #topbar{visibility
   <section class="screen" id="s-g3">
     <div class="wrap">
       <div class="ghead"><button class="back" data-hub>← Mapa</button><h2 class="title">El poder de la máscara</h2></div>
-      <p class="hint" id="g3hint">Esta es Lumi, la máscara guardiana. Tócala para recibir su poder.</p>
-      <div class="mask-zone"><div class="rays"></div><div class="halo"></div><button id="mask" aria-label="Tocar la máscara mágica"></button></div>
+      <p class="hint" id="g3hint">Revienta 5 malestares antes de que lleguen a Lumi. Y tócala a ella para oír lo que opina.</p>
+      <div class="mask-zone" id="maskZone"><div class="rays"></div><div class="halo"></div><button id="mask" aria-label="Tocar la máscara mágica"></button></div>
       <div class="gems" id="gems" aria-hidden="true"></div>
-      <div class="card reveal" id="maskMsg"><p>Lumi te observa con cariño… ✨</p></div>
-      <div class="row"><button class="btn green" id="g3again">🔄 Recargar poder</button></div>
+      <div class="card reveal" id="maskMsg"><p>Esta es Lumi, la máscara guardiana. Lleva tres mil años espantando malestares. ✨</p></div>
+      <div class="row"><button class="btn green" id="g3again">🔄 Reiniciar escudo</button></div>
     </div>
   </section>
 
@@ -377,9 +426,11 @@ body[data-screen="welcome"] #topbar,body[data-screen="final"] #topbar{visibility
   <section class="screen" id="s-g4">
     <div class="wrap">
       <div class="ghead"><button class="back" data-hub>← Mapa</button><h2 class="title">Giro de la suerte</h2></div>
+      <p class="hint" id="g4hint">Arrastra la ruleta y suéltala con fuerza, o usa el botón. Consigue los 6 premios.</p>
       <div class="wheel-zone"><div class="pointer" id="pointer"></div><svg id="wheel" viewBox="-104 -104 208 208" aria-label="Ruleta de la suerte"></svg><div class="hubcap">🍓</div></div>
+      <div class="album" id="album" aria-label="Álbum de premios"></div>
       <div class="row"><button class="btn big pink" id="spinBtn">🎡 ¡GIRAR!</button></div>
-      <div class="card reveal" id="wheelMsg"><p>Gira la ruleta y a ver qué te toca. 🍀</p></div>
+      <div class="card reveal" id="wheelMsg"><p>La ruleta gira de verdad: donde se pare, ahí te tocó. 🍀</p></div>
     </div>
   </section>
 
@@ -431,90 +482,131 @@ var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
 /* ================= Textos ================= */
 var T = {
   chiste: [
+    '—Doctor, me siento mal. —Pues siéntese bien, mujer.',
+    'Fui al médico y me recetó reposo absoluto. Nunca me había sentido tan preparada para algo.',
+    '¿Qué le dijo el jarabe a la tos? —Hasta aquí llegaste, reina.',
+    '¿Cuál es el colmo de un termómetro? —Que le suban los grados y no el sueldo.',
+    '¿Qué le dijo el mango enfermo al doctor? —No me siento nada mango-nífico.',
+    '¿Qué le dice un jaguar a otro jaguar? —Jaguar you?',
     '¿Qué le dice una iguana a su hermana gemela? —Somos iguanitas.',
-    '¿Qué hace una abeja en el gimnasio? —¡Zum-ba!',
     '¿Cómo se despiden los químicos? —Ácido un placer.',
     '¿Qué le dice un techo a otro techo? —Techo de menos.',
     '¿Cuál es el café más peligroso del mundo? —El ex-preso.',
-    '¿Por qué el libro de mates estaba triste? —Porque tenía demasiados problemas.',
-    '¿Cuál es el colmo de Aladdín? —Tener mal genio.',
-    '¿Qué hace un pez? —¡Nada! Y hoy tú tienes permiso para hacer exactamente lo mismo.',
-    '—Camarero, este filete tiene muchos nervios. —Normal, es la primera vez que se lo comen.',
-    '¿Qué le dice una fruta a otra en la selva? —¡Qué pasa, wumpa!'
+    '¿Qué hace una abeja en el gimnasio? —¡Zum-ba!',
+    '¿Qué hace un pez? —Nada. Hoy tú eres pez. Es una orden.',
+    'Mi cama y yo somos la pareja perfecta, pero el despertador no acepta lo nuestro.',
+    '—¿Y tú qué tomas para el resfriado? —Decisiones: me quedo en cama.'
   ],
   bonito: [
-    'Hay alguien por ahí que se acuerda de ti y espera que hoy te sientas un poquito mejor.',
-    'El mundo es un lugar más divertido cuando tú andas con energía. Te esperamos sin prisa.',
-    'No estás sola en esta aventura. Hay equipo de apoyo al otro lado de la pantalla.',
-    'Incluso en modo “batería baja”, sigues siendo de las personas que alegran el día.',
-    'Esta caja venía llena de buenos deseos. Todos para ti.',
-    'Alguien pensó: “¿cómo le saco una sonrisa?”. Y aquí estamos.'
+    'Alguien armó un videojuego entero solo para verte sonreír. Ese es tu nivel de importancia.',
+    'Se te extraña en modo “batería llena”. Pero la versión “mantita y sopa” también nos cae muy bien.',
+    'Dato confirmado por la selva: los días son más aburridos cuando tú andas malita. Vuelve pronto, sin prisa.',
+    'No tienes que contestar mensajes, ni ser productiva, ni estar de buen humor. Con existir ya alegras.',
+    'Si las ganas de que te mejores curaran, ya estarías corriendo un maratón.',
+    'Hay gente pendiente de ti. No para vigilarte: para celebrar cuando estés mejor.',
+    'Tiko quiere que sepas que eres su humana favorita. No conoce a muchas, pero igual cuenta.',
+    'Este mensaje no trae consejos ni remedios caseros. Solo viene a decir: aquí estamos.'
   ],
   animo: [
-    'No tienes que poder con todo hoy.',
-    'Descansar también es avanzar.',
-    'Vas mejor de lo que crees.',
-    'Un mal día no significa una mala aventura.',
-    'Los niveles difíciles también se pasan. A tu ritmo.',
-    'Hoy la partida se juega en modo fácil. Y está perfecto.',
-    'Poco a poco también es un ritmo válido.',
-    'Tu única misión por ahora es descansar. Lo demás puede esperar.'
+    'Tu cuerpo está peleando una batalla épica ahí dentro. Lo mínimo es darle sofá y snacks.',
+    'Hoy no se mide en cosas hechas. Se mide en vasos de agua y siestas. Vas ganando.',
+    'Recuperarse no es perder el tiempo: es la misión principal. Todo lo demás son misiones secundarias.',
+    'Hasta los celulares se apagan para cargarse y nadie los llama flojos.',
+    'No estás “sin hacer nada”: estás fabricando defensas. Es un trabajo de tiempo completo.',
+    'Un mal día no significa una mala aventura. Solo es el nivel con música triste.',
+    'Pasito a pasito, sorbito a sorbito. Así se pasan los niveles difíciles.',
+    'Vas mejor de lo que crees. Y bastante mejor de lo que opina tu termómetro.',
+    'Descansar también es avanzar. De hecho, hoy es el único movimiento permitido.',
+    'No tienes que poder con todo hoy. Con el control de la tele alcanza.',
+    'Tu única misión por ahora es descansar. Lo demás puede esperar sentado.'
   ],
   permiso: [
-    'Se ha desbloqueado un permiso oficial para no hacer absolutamente nada durante un rato.',
-    'Permiso concedido: quedarte en pijama hasta nuevo aviso.',
-    'Autorización firmada para ver capítulos “solo uno más” sin límite.',
-    'Permiso especial para pedir mimos, mantita y sopa sin dar explicaciones.',
-    'Licencia oficial para ignorar los pendientes hasta que te sientas mejor.',
-    'Queda usted autorizada a dormir una siesta de categoría olímpica.',
-    'Permiso absurdo n.º 47: contestar a todo con “estoy malita” durante 24 horas.'
+    'Se ha desbloqueado un permiso oficial para no hacer absolutamente nada durante un rato. Firmado: la Selva.',
+    'Permiso n.º 12: decir “no puedo, estoy malita” a cualquier plan, tarea o persona. Vigencia: la que haga falta.',
+    'Licencia para poner una serie “de fondo” y no enterarte de nada. Dos temporadas, mínimo.',
+    'Autorización para pedir que te traigan cosas con voz dramática de telenovela.',
+    'Permiso para quedarte en pijama tanto tiempo que el pijama pida vacaciones.',
+    'Queda usted autorizada a dormir una siesta tan larga que cuente como viaje en el tiempo.',
+    'Permiso para ignorar los pendientes. Ya fueron notificados y dijeron que te esperan.',
+    'Permiso para comer lo que se te antoje y llamarlo “tratamiento”.',
+    'Permiso para suspirar fuerte cada vez que alguien pase cerca. Es terapéutico.'
   ],
   abrazo: [
-    '🤗 Abrazo virtual entregado. Es de los que aprietan lo justo y duran un ratito.',
-    '🫂 Te ha llegado un abrazo a distancia. No caduca: puedes usarlo cuando quieras.',
-    '🤗 ¡Abrazo de oso de la selva! Suave, calentito y sin pelos.',
-    '💞 Abrazo grupal de todo el equipo de la misión. Tiko insiste en ponerse en medio.'
+    '🤗 Abrazo virtual entregado. Viene sin gérmenes, con olor a ropa recién lavada y aprieta lo justo.',
+    '🫂 Abrazo a distancia enviado. Si sientes calorcito, no es fiebre: es este abrazo.',
+    '🤗 Abrazo de koala: de los que se agarran y no sueltan hasta que te mejores.',
+    '💞 Abrazo grupal de toda la selva. Tiko se puso en medio. El loro también. Hay plumas.',
+    '🤗 Abrazo modelo “burrito de cobija”: te envuelve entera y solo deja la carita afuera.'
   ],
   suerte: [
-    '🍀 Dosis extra de buena suerte aplicada. Efectos: días un poco más amables.',
-    '🌟 +100 de suerte. Válida para encontrar el lado fresquito de la almohada.',
-    '🍀 Suerte nivel legendario activada. Úsala para recuperarte prontito.',
-    '✨ Te ha tocado un trébol de cinco hojas. Sí, de cinco. Así de especial es tu suerte.'
+    '🍀 Suerte activada: hoy tu almohada tiene dos lados fresquitos.',
+    '🌟 +100 de suerte. Úsala para que el próximo capítulo sea de los buenos.',
+    '🍀 Trébol de cinco hojas. Sí, cinco. La selva no escatima contigo.',
+    '✨ Tu suerte de hoy: que el té quede a la temperatura perfecta al primer intento.',
+    '🍀 Buena suerte nivel legendario: los estornudos, de uno en uno y con aviso.',
+    '🌟 Suerte extra: encontrarás la postura cómoda a la primera. Disfrútala, es rarísima.'
   ],
   sorpresa: [
-    '🎉 ¡Fiesta sorpresa en tu pantalla! No hace falta levantarse a bailar.',
-    '🍓 ¡Lluvia de frutas! Vitaminas virtuales directas para ti.',
-    '💖 ¡Corazones a domicilio! Entrega urgente.',
-    '🦜 Un loro de la selva te manda saludos. Dice que te mejores, que te mejores, que te mejores.',
-    '🌈 Has desbloqueado un arcoíris imaginario. Queda precioso encima de tu sofá.'
+    '🎉 ¡Fiesta sorpresa! No hace falta levantarse: es de las que se disfrutan acostada.',
+    '🍓 ¡Lluvia de fruta! Vitaminas virtuales: no curan, pero se ven preciosas.',
+    '💖 ¡Corazones a domicilio! Entrega urgente y sin costo de envío.',
+    '🦜 Un loro te manda saludos. Dice “mejórate, mejórate, mejórate”. No sabe decir otra cosa.',
+    '🌈 Arcoíris desbloqueado. Colócalo mentalmente encima de tu sofá. Ahí. Perfecto.'
+  ],
+  vale: [
+    'Vale por una queja libre: escríbele a quien te mandó este juego y quéjate a gusto. Tiene prohibido decir “ya pasará”.',
+    'Vale por un meme de emergencia. Reclámalo a quien te mandó esto: tiene 24 horas para cumplir.',
+    'Vale por un “tienes toda la razón” sin discusión. Canjéalo con quien te mandó el juego.',
+    'Vale por un parte médico dramático: cuéntale a quien te mandó esto cómo estás, exagerándolo todo.'
+  ],
+  mega: [
+    'Contiene un “te vas a poner bien” garantizado por toda la selva. No admite devoluciones.',
+    'Dentro hay un diploma: “Por aguantar como una campeona”. Tiko lo firmó con la pata.',
+    'Un día entero libre de culpa, con todas sus horas. Se recomienda usarlo hoy mismo.',
+    'Aquí dentro estaban guardadas todas las ganas de verte bien. Eran tantas que casi no cierra la tapa.'
   ],
   mask: [
-    'No tienes que poder con todo hoy.',
-    'Descansar también es avanzar.',
-    'Ojalá pudiera quitarte el malestar con un solo poder.',
-    'Te mando energía positiva nivel legendario.',
-    'Un mal día no significa una mala aventura.',
-    'Escudo protector activado: hoy nada de exigirte de más.',
-    'Mi magia dice que pronto vas a estar mejor. Y mi magia rara vez se equivoca.',
-    'Poder ancestral desbloqueado: mantita, descanso y cero culpa.',
-    'Te cuido la retaguardia. Tú solo ocúpate de recuperarte.',
-    'Hasta las heroínas guardan la partida y se van a dormir.'
+    'No tienes que poder con todo hoy. Para eso estoy yo, que llevo tres mil años sin dormir.',
+    'Descansar también es avanzar. Te lo dice una máscara que jamás ha movido un pie.',
+    'Ojalá pudiera quitarte el malestar con un solo poder. Mientras tanto, te lo vigilo de cerca.',
+    'Te mando energía positiva nivel legendario. Llega en 3… 2… ¿ya sientes las cosquillitas?',
+    'Un mal día no significa una mala aventura. He visto caer imperios; a ti un resfriado no te tumba.',
+    'Escudo activado. Los pendientes, la culpa y los lunes no pasan de aquí.',
+    'Consulté a los espíritus de la selva. Dicen: “agüita, sopita y a dormir”. Son muy sabios.',
+    'Profecía del día: te vas a poner bien y vas a contar esto como anécdota.',
+    'Yo te cuido la retaguardia. Tú solo encárgate de encontrar la postura cómoda.',
+    'Hasta las heroínas guardan la partida y se van a dormir. Guarda. Duerme.',
+    'Mi magia no baja la fiebre, pero sube el ánimo. Es un dos por uno raro, lo sé.',
+    'Tres mil años de sabiduría ancestral y mi mejor consejo sigue siendo: tápate bien.'
   ],
+  bad: ['Tos', 'Estrés', 'Pendientes', 'Culpa', 'Lunes', 'Moquitos', 'Cansancio', 'Mal humor', 'Prisas', 'Fiebre', 'Agobio', 'Ojeras'],
   g1: [
     '¡Eso! Una sonrisa más para la colección.',
-    'No todos los días tienen que ser perfectos.',
-    'Hoy también cuenta como victoria descansar.',
-    'Vas mejor de lo que crees.'
+    'No todos los días tienen que ser perfectos. Este nivel tampoco.',
+    'Hoy también cuenta como victoria descansar. Y esto cuenta como cardio.',
+    'Vas mejor de lo que crees. Tiko está tomando apuntes.',
+    'Vitamina C virtual: cero calorías, cien por ciento actitud.',
+    'Ese salto merecía repetición en cámara lenta.',
+    'Los gérmenes ya están avisando a sus primos de que no vengan.'
   ],
   hub: [
     'Psst… ¿ya tomaste agüita? Hidratarse da +10 de vida.',
-    'Recuerda: aquí no hay prisa ni cronómetro.',
-    'Si te cansas, pausa. La misión te espera.',
-    'Dicen que sonreír cura un 0,3 %. No es mucho, pero suma.',
-    'Hoy el único jefe final es el sofá. Y se le vence descansando.',
-    'Vas genial. Y no lo digo solo porque sea tu compañero de aventura.',
-    'Dato selvático: las frutas saben mejor con mantita.',
-    'Alguien preparó todo esto pensando en ti. Solo decía.'
+    'Si te cansas, pausa. Yo me quedo aquí sosteniendo el nivel.',
+    'Hoy el jefe final es el sofá. Se le vence acostándose encima.',
+    'Dicen que reírse sube las defensas. No tengo pruebas, pero tampoco dudas.',
+    'Dato selvático: la fruta sabe mejor con mantita.',
+    'Alguien hizo todo esto pensando en ti. Yo solo puse la cara bonita.',
+    'Aquí no hay cronómetro ni vidas. Como debería ser todo cuando una está malita.',
+    'Mi diagnóstico profesional: te falta sopa y te sobra preocupación.',
+    'Por cierto: no me toques, que tengo cosquillas. Es un aviso, no un reto.'
+  ],
+  tickle: [
+    '¡Ji, ji, ji! ¡Cosquillas no!',
+    '¡Oye! Que soy un aventurero serio.',
+    '¡Ay! Ahí justo tengo el botón de la risa.',
+    'Si sigues así, voy a tener que darte algo.',
+    '¡Ja, ja! Vale, una más. Pero solo una.',
+    '¿Esto lo recetó el médico? Porque funciona.'
   ]
 };
 
@@ -525,10 +617,12 @@ var BADGES = [
   { id: 'g2',  ico: '🎁', name: 'Abrecajas experta' },
   { id: 'g3',  ico: '🥭', name: 'Protegida por Lumi' },
   { id: 'g4',  ico: '🎡', name: 'Suerte legendaria' },
-  { id: 'pts', ico: '⭐', name: 'Coleccionista: 1000 puntos' },
+  { id: 'pts', ico: '⭐', name: 'Coleccionista: 2000 puntos' },
+  { id: 'alb', ico: '🎰', name: 'Álbum de la suerte completo' },
+  { id: 'cos', ico: '🤭', name: 'Secreto: cosquillas a Tiko' },
   { id: 'fin', ico: '🏆', name: 'Misión completada' }
 ];
-function freshState(){ return { points: 0, done: { g1: false, g2: false, g3: false, g4: false }, badges: [], sound: true, finalSeen: false }; }
+function freshState(){ return { points: 0, done: { g1: false, g2: false, g3: false, g4: false }, badges: [], sound: true, finalSeen: false, album: [false, false, false, false, false, false], tickles: 0 }; }
 var S = freshState();
 try {
   var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -538,6 +632,8 @@ try {
     S.badges = Array.isArray(raw.badges) ? raw.badges.filter(function(b){ return typeof b === 'string'; }) : [];
     S.sound = raw.sound !== false;
     S.finalSeen = !!raw.finalSeen;
+    if (Array.isArray(raw.album)) S.album = S.album.map(function(_, i){ return !!raw.album[i]; });
+    S.tickles = +raw.tickles || 0;
   }
 } catch (e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -569,6 +665,8 @@ function tone(freq, dur, type, vol, delay, slide){
 }
 var sfx = {
   click:   function(){ tone(520, 0.06, 'square', 0.05); },
+  jump2:   function(){ tone(520, 0.12, 'triangle', 0.07, 0, 1040); },
+  spring:  function(){ tone(200, 0.25, 'square', 0.06, 0, 1200); },
   jump:    function(){ tone(330, 0.14, 'square', 0.045, 0, 660); },
   stomp:   function(){ tone(500, 0.12, 'square', 0.07, 0, 120); tone(900, 0.08, 'triangle', 0.07, 0.1); },
   hurt:    function(){ tone(260, 0.2, 'sawtooth', 0.05, 0, 110); },
@@ -671,12 +769,12 @@ function tikoSVG(forCanvas){
     '<path d="M60 20C52 8 58 0 68 2C70 10 66 18 60 20Z" fill="#b8f26b"/>' +
     '</g></svg>';
 }
-function maskSVG(){
+function maskSVG(forCanvas){
   var leaves = '', cols = ['#3fcf8e', '#b8f26b', '#2bb7a9'];
   [-66, -44, -22, 0, 22, 44, 66].forEach(function(a, i){
     leaves += '<path d="M100 60C84 30 88 0 100 -22C112 0 116 30 100 60Z" transform="rotate(' + a + ' 100 120)" fill="' + cols[i % 3] + '"/>';
   });
-  return '<svg viewBox="0 -30 200 270" aria-hidden="true"><g stroke="#17323a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">' + leaves +
+  return (forCanvas ? '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="270" viewBox="0 -30 200 270">' : '<svg viewBox="0 -30 200 270" aria-hidden="true">') + '<g stroke="#17323a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">' + leaves +
     '<path d="M100 42C152 42 172 74 170 122C168 172 136 214 100 226C64 214 32 172 30 122C28 74 48 42 100 42Z" fill="#1fa98f"/>' +
     '<path d="M100 226C136 214 168 172 170 122C150 170 120 196 76 204C84 214 92 222 100 226Z" fill="#17323a" opacity=".15" stroke="none"/>' +
     '<path d="M46 76Q100 52 154 76L150 94Q100 72 50 94Z" fill="#ffc93c"/>' +
@@ -733,7 +831,7 @@ function addPoints(n){
   S.points += n;
   $('#pts').textContent = S.points;
   retrigger($('#ptsChip'), 'bump');
-  if (S.points >= 1000) giveBadge('pts');
+  if (S.points >= 2000) giveBadge('pts');
   save();
 }
 function completeGame(id){
@@ -751,6 +849,7 @@ var current = 'welcome', hubTimer = 0;
 var hubBag = makeBag(T.hub), hubBubble = $('#hubBubble');
 function show(id){
   if (current === 'g1' && id !== 'g1') g1Stop();
+  if (current === 'g3' && id !== 'g3') g3Stop();
   current = id;
   document.body.setAttribute('data-screen', id);
   $$('.screen').forEach(function(s){ s.classList.toggle('active', s.id === 's-' + id); });
@@ -761,6 +860,7 @@ function show(id){
     hubTimer = setInterval(function(){ hubBubble.textContent = hubBag(); retrigger(hubBubble, 'swap'); }, 7000);
   }
   if (id === 'g1') g1Reset();
+  if (id === 'g3') g3Start();
 }
 function goHub(){
   sfx.click();
@@ -790,57 +890,100 @@ $('#finalHub').addEventListener('click', function(){ sfx.click(); show('hub'); }
 $('#resetBtn').addEventListener('click', function(){
   if (!window.confirm('¿Borrar el progreso y empezar la aventura de cero?')) return;
   var snd = S.sound; S = freshState(); S.sound = snd; save();
-  paintBadges(); paintHUD(); g2Deal(); g3Reset();
-  badgeName.textContent = 'Completa los retos para desbloquearlas.';
+  paintBadges(); paintHUD(); g2Deal(); g3Reset(); paintAlbum();
+  badgeName.textContent = 'Completa los retos para desbloquearlas. Hay dos escondidas.';
   hubBubble.textContent = '¡Hola otra vez! Elige una isla y vamos a por esas sonrisas.';
   show('welcome');
 });
 
-/* ================= Minijuego 1: Recolecta sonrisas (plataformas, 2 niveles) ================= */
+/* ================= Minijuego 1: Recolecta sonrisas (plataformas, 3 niveles) ================= */
 var arena = $('#arena'), cv = $('#g1cv'), cx = cv.getContext('2d'), g1msg = $('#g1msg');
-var ROWS = 9, RUN = 5.2, JUMP = 14.5, GRAV = 38, INK = '#17323a';
-var EMO = { f: ['🍎', '🍊', '🍌', '🍇', '🍓', '🍍'], m: ['💊', '🧴', '🌡️'], h: ['💧', '🍵', '🥦', '🥕'] };
+var ROWS = 11, RUN = 5.4, JUMP = 14.5, JUMP2 = 12.5, GRAV = 38, SPRING = 21, INK = '#17323a';
+var EMO = { f: ['🍎', '🍊', '🍌', '🍇', '🍓', '🍍', '🥝', '🍉'], m: ['💊', '🧴', '🌡️'], h: ['💧', '🍵', '🥦', '🥕', '🥣', '🍯'] };
 var PTS = { f: 10, m: 15, h: 15 };
 var EMOJI_FONT = 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-/* Alturas en casillas desde abajo. ground:[x0,x1,alto]  plats:[x,altura,largo]
-   items:[x,altura,tipo] o [x0,x1,altura,tipo] (f fruta, m medicina, h saludable)  germs:[x,min,max,altoSuelo] */
+/* Alturas en casillas desde abajo.
+   ground:[x0,x1,alto]  plats:[x,altura,largo]  blocks:[x,altura,'i' premio | 'L' Lumi]  springs:[x,alturaSuelo]
+   movers:[x,alturaSuperficie,ancho,'x'|'y',recorrido,velocidad]  germs:[x,min,max,alturaSuelo(,'f' volador)]
+   boss:[x,min,max,alturaSuelo]. Las frutas y medicinas se colocan solas (ver buildLevel). */
 var LEVELS = [
-  { name: 'Selva soleada', w: 66, goal: 63, goalH: 2,
+  { name: 'Selva soleada', w: 80, goal: 77, goalH: 2,
+    done: 'Los gérmenes de la selva ya saben quién manda. Siguiente parada: las ruinas, con bichos voladores.',
     theme: { sky: ['#8fe3ff', '#e9fbe1'], sun: '#fff3b0', hill: '#8fdcae', dirt: '#b9733a', spot: '#a5622d', grass: '#3fcf8e', germ: '#9b6bff' },
-    ground: [[0, 14, 2], [17, 29, 2], [32, 35, 2], [36, 39, 3], [40, 44, 2], [47, 65, 2]],
-    plats: [[6, 3, 3], [20, 3, 3], [24, 5, 3], [50, 3, 3], [54, 3, 2]],
-    items: [[3, 5, 2, 'f'], [6, 8, 4, 'h'], [11, 2, 'm'], [15, 4, 'f'], [16, 4, 'f'], [18, 2, 'h'], [20, 22, 4, 'f'], [24, 26, 6, 'm'],
-      [28, 2, 'f'], [30, 4, 'h'], [31, 4, 'h'], [33, 2, 'f'], [37, 38, 3, 'm'], [42, 2, 'f'], [45, 4, 'f'], [46, 4, 'f'],
-      [50, 52, 4, 'h'], [54, 55, 4, 'm'], [58, 59, 2, 'f']],
-    germs: [[27, 24, 29, 2], [59, 56, 61, 2]] },
-  { name: 'Ruinas al atardecer', w: 84, goal: 81, goalH: 2,
+    ground: [[0, 12, 2], [15, 24, 2], [25, 28, 4], [31, 38, 2], [45, 56, 2], [57, 62, 6], [63, 79, 2]],
+    plats: [[5, 7, 3], [18, 3, 2], [33, 3, 3], [35, 6, 3], [66, 3, 3], [70, 5, 3]],
+    blocks: [[20, 5, 'i'], [47, 5, 'L'], [48, 5, 'i'], [74, 5, 'i']],
+    springs: [[56, 2]],
+    movers: [[9, 2, 2, 'y', 4.5, 0.9], [39, 2, 2, 'x', 4, 1.2]],
+    germs: [[21, 16, 24, 2], [34, 31, 38, 2], [50, 46, 53, 2], [68, 64, 75, 2]] },
+  { name: 'Ruinas al atardecer', w: 96, goal: 93, goalH: 2,
+    done: 'Queda la guarida del Rey Resfriado. Tranquila: es mucho moco y poca cosa. Se le gana a pisotones.',
     theme: { sky: ['#5b4b9a', '#ffb07a'], sun: '#ffe08a', hill: '#7a5ea8', dirt: '#7a4f6a', spot: '#6a4059', grass: '#2bb7a9', germ: '#6fcf3f' },
-    ground: [[0, 7, 2], [10, 14, 2], [17, 20, 3], [23, 26, 4], [29, 38, 2], [41, 47, 2], [50, 54, 3], [57, 83, 2]],
-    plats: [[2, 3, 3], [31, 3, 3], [35, 5, 3], [60, 3, 3], [64, 5, 3], [69, 3, 3]],
-    items: [[2, 4, 4, 'f'], [6, 2, 'm'], [8, 4, 'f'], [9, 4, 'f'], [11, 12, 2, 'h'], [15, 4, 'm'], [16, 4, 'm'], [18, 19, 3, 'f'],
-      [21, 5, 'h'], [22, 5, 'h'], [24, 25, 4, 'm'], [27, 5, 'f'], [28, 4, 'f'], [30, 2, 'f'], [31, 33, 4, 'h'], [35, 37, 6, 'm'],
-      [39, 4, 'f'], [40, 4, 'f'], [43, 45, 2, 'h'], [48, 5, 'm'], [49, 5, 'm'], [51, 53, 3, 'f'], [55, 5, 'h'], [56, 4, 'h'], [60, 62, 4, 'f'], [64, 66, 6, 'm'],
-      [69, 71, 4, 'h'], [74, 75, 2, 'f']],
-    germs: [[12, 10, 14, 2], [34, 29, 38, 2], [44, 42, 45, 2], [52, 50, 54, 3], [74, 72, 78, 2]] }
+    ground: [[0, 8, 2], [12, 18, 2], [19, 22, 4], [26, 30, 5], [31, 40, 2], [48, 55, 2], [56, 60, 7], [64, 68, 5], [72, 95, 2]],
+    plats: [[3, 3, 3], [14, 5, 2], [33, 3, 3], [36, 6, 3], [50, 4, 2], [76, 3, 3], [80, 5, 3], [84, 7, 3]],
+    blocks: [[6, 5, 'i'], [16, 5, 'i'], [39, 5, 'L'], [52, 5, 'i'], [74, 5, 'i'], [90, 5, 'i']],
+    springs: [[55, 2]],
+    movers: [[41, 2, 2, 'x', 5, 1.1]],
+    germs: [[15, 12, 18, 2], [28, 26, 30, 5], [35, 31, 40, 2], [51, 48, 52, 2], [66, 64, 68, 5], [78, 73, 83, 2], [88, 85, 91, 2],
+      [10, 10, 10, 5, 'f'], [24, 24, 24, 8, 'f'], [70, 70, 70, 6, 'f']] },
+  { name: 'Guarida del Rey Resfriado', w: 110, goal: 107, goalH: 2,
+    done: '',
+    theme: { sky: ['#16324f', '#4f7fa3'], sun: '#eaf6ff', hill: '#2c5578', dirt: '#4a5d7a', spot: '#3d4f6b', grass: '#b5ecff', germ: '#ff6b8b' },
+    ground: [[0, 6, 2], [10, 13, 3], [17, 20, 4], [28, 34, 2], [35, 38, 7], [46, 50, 7], [51, 60, 2], [64, 66, 3], [70, 72, 4], [76, 109, 2]],
+    plats: [[53, 3, 3], [56, 6, 3], [90, 3, 2], [99, 3, 2]],
+    blocks: [[3, 5, 'i'], [30, 5, 'L'], [79, 5, 'L'], [81, 5, 'i']],
+    springs: [[34, 2]],
+    movers: [[21, 4, 2, 'x', 5, 1.3], [39, 7, 2, 'x', 4.5, 1.2]],
+    germs: [[12, 10, 13, 3], [19, 17, 20, 4], [31, 28, 32, 2], [48, 46, 50, 7], [55, 51, 60, 2], [65, 64, 66, 3],
+      [8, 8, 8, 6, 'f'], [15, 15, 15, 7, 'f'], [62, 62, 62, 6, 'f'], [68, 68, 68, 7, 'f']],
+    boss: [96, 85, 104, 2] }
 ];
-var G1 = { on: false, lvl: 0, L: null, p: null, tile: 40, W: 0, H: 0, offY: 0, cam: 0, raf: 0, last: 0, t: 0, rect: null, msgT: 0, msgs: null, got: 0, all: 0, score: 0 };
+var BOSS_HIT = ['¡Toma vitamina C! Le quedan 2.', '¡Y un caldito de pollo de regalo! Le queda 1.'];
+var G1 = { on: false, lvl: 0, L: null, p: null, tile: 40, W: 0, H: 0, offY: 0, cam: 0, raf: 0, last: 0, t: 0, rect: null, msgT: 0, msgs: null, got: 0, all: 0, score: 0, lockT: 0 };
 var keys = { l: false, r: false, j: false };
-var tikoImg = new Image(), tikoReady = false;
+var tikoImg = new Image(), tikoReady = false, lumiImg = new Image(), lumiReady = false;
 tikoImg.onload = function(){ tikoReady = true; if (current === 'g1' && !G1.on) g1Draw(); };
 tikoImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(tikoSVG(true));
+lumiImg.onload = function(){ lumiReady = true; };
+lumiImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(maskSVG(true));
 
 function buildLevel(d){
-  var g = [], r, x, h, items = [];
+  var g = [], r, x, h, i, items = [], kinds = {}, surf = [], springX = {}, cyc = ['f', 'f', 'h', 'f', 'm', 'f', 'h', 'm'], ci = 0;
+  function put(px, ph, k){
+    var row = ROWS - 1 - ph, j;
+    if (row < 0 || row >= ROWS || px < 0 || px >= d.w || g[row][px]) return;
+    for (j = 0; j < items.length; j++) if (items[j][0] === px && items[j][1] === ph) return;
+    items.push([px, ph, k || cyc[ci++ % cyc.length]]);
+  }
   for (r = 0; r < ROWS; r++){ g.push([]); for (x = 0; x < d.w; x++) g[r].push(0); }
-  d.ground.forEach(function(a){ for (x = a[0]; x <= a[1]; x++) for (h = 0; h < a[2]; h++) g[ROWS - 1 - h][x] = 1; });
+  for (x = 0; x < d.w; x++) surf.push(0);
+  d.ground.forEach(function(a){ for (x = a[0]; x <= a[1]; x++){ for (h = 0; h < a[2]; h++) g[ROWS - 1 - h][x] = 1; surf[x] = Math.max(surf[x], a[2]); } });
   d.plats.forEach(function(a){ for (x = a[0]; x < a[0] + a[2]; x++) g[ROWS - 1 - a[1]][x] = 2; });
-  d.items.forEach(function(a){
-    if (a.length === 4){ for (x = a[0]; x <= a[1]; x++) items.push([x, a[2], a[3]]); } else items.push(a);
-  });
-  return { d: d, w: d.w, g: g,
+  (d.blocks || []).forEach(function(a){ g[ROWS - 1 - a[1]][a[0]] = 3; kinds[a[0] + ',' + (ROWS - 1 - a[1])] = a[2]; });
+  (d.springs || []).forEach(function(a){ springX[a[0]] = 1; });
+  /* reparto automático de cosas saludables: sobre plataformas, en arco sobre los huecos y salpicadas por el suelo */
+  d.plats.forEach(function(a){ for (x = a[0]; x < a[0] + a[2]; x++) put(x, a[1] + 1); });
+  var gs = d.ground.slice().sort(function(a, b){ return a[0] - b[0]; });
+  for (i = 0; i < gs.length - 1; i++){
+    var gap = gs[i + 1][0] - gs[i][1] - 1;
+    if (gap >= 2){ h = Math.max(gs[i][2], gs[i + 1][2]) + 2; for (x = gs[i][1] + 1; x < gs[i + 1][0]; x += gap > 3 ? 2 : 1) put(x, h); }
+  }
+  for (x = 4; x < d.goal - 2; x++){
+    if (x % 3 !== 1 || !surf[x] || springX[x] || (d.boss && x >= d.boss[1])) continue;
+    put(x, surf[x]);
+  }
+  return { d: d, w: d.w, g: g, kinds: kinds, bump: null,
     items: items.map(function(a){ return { x: a[0] + 0.5, y: ROWS - 1 - a[1] + 0.5, k: a[2], ch: pick(EMO[a[2]]), got: false, ph: rand(0, 6) }; }),
-    germs: d.germs.map(function(a){ return { x: a[0] + 0.5, y: ROWS - a[3] - 0.42, min: a[1] + 0.5, max: a[2] + 0.5, dir: 1, dead: false }; }),
+    germs: d.germs.map(function(a){ var y = ROWS - a[3] - 0.42; return { x: a[0] + 0.5, y: y, by: y, min: a[1] + 0.5, max: a[2] + 0.5, dir: 1, dead: false, fly: a[4] === 'f' }; }),
+    springs: (d.springs || []).map(function(a){ return { x: a[0] + 0.5, y: ROWS - a[1], sq: 0 }; }),
+    movers: (d.movers || []).map(function(a){ return { bx: a[0], y0: ROWS - a[1], w: a[2], ax: a[3], range: a[4], sp: a[5], ph: rand(0, 6), x: a[0], y: ROWS - a[1], dx: 0 }; }),
+    boss: d.boss ? { x: d.boss[0] + 0.5, min: d.boss[1] + 0.9, max: d.boss[2] + 0.1, r: 0.85, fy: ROWS - d.boss[3] - 0.85, y: ROWS - d.boss[3] - 0.85, vy: 0, dir: -1, sp: 1.8, hp: 3, inv: 0, hop: 2, awake: false, dead: false } : null,
     goalX: d.goal + 0.5, goalY: ROWS - d.goalH };
+}
+function moverUpdate(m){
+  var s = 0.5 + 0.5 * Math.sin(G1.t * m.sp + m.ph), px = m.x;
+  if (m.ax === 'x') m.x = m.bx + m.range * s; else m.y = m.y0 - m.range * s;
+  m.dx = m.x - px;
 }
 function solid(tx, ty){ var L = G1.L; if (tx < 0 || tx >= L.w) return true; if (ty < 0 || ty >= ROWS) return false; return L.g[ty][tx] > 0; }
 function boxHit(x, y, w, h){
@@ -852,15 +995,17 @@ function g1Measure(){
   G1.rect = arena.getBoundingClientRect();
   G1.W = arena.clientWidth; G1.H = arena.clientHeight;
   cv.width = Math.round(G1.W * DPR); cv.height = Math.round(G1.H * DPR);
-  G1.tile = Math.max(22, Math.min(64, Math.floor(Math.min(G1.H / ROWS, G1.W / 7))));
+  G1.tile = Math.max(20, Math.min(60, Math.floor(Math.min(G1.H / ROWS, G1.W / 7))));
   G1.offY = G1.H - ROWS * G1.tile;
 }
 function g1Hud(){
   $('#g1n').textContent = G1.got; $('#g1tot').textContent = G1.L.items.length; $('#g1lvl').textContent = G1.lvl + 1;
 }
 function g1Load(n){
-  G1.lvl = n; G1.L = buildLevel(LEVELS[n]); G1.got = 0; G1.cam = 0; G1.t = 0;
-  G1.p = { x: 1.2, y: ROWS - 2 - 0.9, w: 0.62, h: 0.9, vx: 0, vy: 0, face: 1, ground: false, coy: 0, jbuf: 0, inv: 0, stun: 0, sx: 1.2, sy: ROWS - 2 - 0.9 };
+  G1.lvl = n; G1.t = 0; G1.L = buildLevel(LEVELS[n]); G1.got = 0; G1.cam = 0; G1.lockT = 0;
+  G1.L.movers.forEach(function(m){ moverUpdate(m); m.dx = 0; });
+  G1.p = { x: 1.2, y: ROWS - 2 - 0.9, w: 0.62, h: 0.9, vx: 0, vy: 0, face: 1, ground: false, on: null, coy: 0, jbuf: 0, press: false, air: 1,
+    inv: 0, stun: 0, lumi: 0, spin: 0, sx: 1.2, sy: ROWS - 2 - 0.9 };
   g1Hud();
 }
 function g1Stop(){ G1.on = false; cancelAnimationFrame(G1.raf); keys.l = keys.r = keys.j = false; }
@@ -887,82 +1032,181 @@ function g1Fx(x, y, o){ burst(G1.rect.left + (x - G1.cam) * G1.tile, G1.rect.top
 function g1Gain(n){ G1.score += n; addPoints(n); }
 function g1Finish(){
   g1Stop(); g1Draw();
-  var txt = 'Has recogido ' + G1.got + ' de ' + G1.L.items.length + ' cosas ricas y saludables.';
-  if (G1.lvl === 0){
-    g1Gain(30); confetti(50); sfx.win();
-    $('#g1midTxt').textContent = txt + ' Queda un nivel: las ruinas al atardecer.';
+  var txt = 'Has recogido ' + G1.got + ' de ' + G1.L.items.length + ' cosas ricas y saludables. ';
+  g1Gain(30);
+  if (G1.lvl < LEVELS.length - 1){
+    confetti(50); sfx.win();
+    $('#g1midTitle').textContent = '¡Nivel ' + (G1.lvl + 1) + ' superado! 🌴';
+    $('#g1midTxt').textContent = txt + G1.L.d.done;
+    $('#g1next').textContent = 'NIVEL ' + (G1.lvl + 2) + ' ▶';
     $('#g1mid').hidden = false;
   } else {
-    g1Gain(30);
     var first = completeGame('g1');
     if (!first){ confetti(60); sfx.win(); }
-    $('#g1endTxt').textContent = txt + ' Has sumado ' + G1.score + ' puntos en esta partida. ' + (first ? 'Tiko está dando saltos de alegría.' : 'Tiko dice que eres toda una profesional.');
+    $('#g1endTxt').textContent = txt + 'El Rey Resfriado presentó su renuncia y tú sumaste ' + G1.score + ' puntos. ' + (first ? 'Tiko está dando volteretas.' : 'Tiko dice que ya puedes dar clases.');
     $('#g1end').hidden = false;
   }
 }
+function g1Block(tx, ty){
+  var L = G1.L, p = G1.p;
+  L.g[ty][tx] = 4; L.bump = { tx: tx, ty: ty, t: 0.18 };
+  if (L.kinds[tx + ',' + ty] === 'L'){
+    p.lumi = 10; sfx.magic();
+    g1Fx(tx + 0.5, ty - 0.3, { n: 14, chars: ['✨', '⭐'], speed: 240, g: 150 });
+    g1Say('🥭 ¡Lumi te acompaña! Escudo e imán durante 10 segundos.');
+  } else {
+    g1Gain(30); sfx.gold();
+    g1Fx(tx + 0.5, ty - 0.3, { n: 7, chars: [pick(EMO.h), pick(EMO.f), '⭐'], speed: 220, g: 320 });
+    g1Say('¡Bloque sorpresa! +30');
+  }
+}
+function g1Take(it){
+  var L = G1.L;
+  it.got = true; G1.got++; G1.all++; g1Hud(); g1Gain(PTS[it.k]);
+  if (it.k === 'f') sfx.collect(); else sfx.gold();
+  g1Fx(it.x, it.y, { n: 8, colors: it.k === 'f' ? ['#ff4f79', '#ffc93c', '#3fcf8e'] : ['#7ad9e8', '#ffffff', '#b8f26b'] });
+  if (G1.got === L.items.length) g1Say('¡Todo recogido! Botiquín completo. Eres un peligro para los gérmenes. 💪');
+  else if (G1.all % 9 === 0) g1Say(G1.msgs());
+}
+function g1Hurt(fromX, msg){
+  var p = G1.p, pcx = p.x + p.w / 2;
+  p.vx = (pcx < fromX ? -1 : 1) * 7; p.vy = -8; p.inv = 1.3; p.stun = 0.3; p.on = null; sfx.hurt();
+  g1Say(msg);
+}
 function g1Step(dt){
-  var p = G1.p, L = G1.L, ax = 0, hit, i, it, g, pcx, pcy;
-  p.stun -= dt; p.inv -= dt; p.jbuf -= dt; p.coy -= dt;
+  var p = G1.p, L = G1.L, ax = 0, hit, i, it, g, m, s, b, tx, pcx, pcy, feet, prevFeet, sprung = false, d;
+  for (i = 0; i < L.movers.length; i++) moverUpdate(L.movers[i]);
+  if (p.on){ p.x += p.on.dx; p.y = p.on.y - p.h; }
+  p.stun -= dt; p.inv -= dt; p.jbuf -= dt; p.coy -= dt; p.lumi -= dt; p.spin -= dt;
+  if (L.bump){ L.bump.t -= dt; if (L.bump.t <= 0) L.bump = null; }
   if (p.stun <= 0){
     ax = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
     p.vx += (ax * RUN - p.vx) * Math.min(1, dt * (p.ground ? 14 : 9));
     if (ax) p.face = ax;
   }
-  if (p.ground) p.coy = 0.1;
-  if (p.jbuf > 0 && p.coy > 0){ p.vy = -JUMP; p.jbuf = 0; p.coy = 0; p.ground = false; sfx.jump(); }
-  if (!keys.j && p.vy < -6) p.vy = -6; /* salto corto si se suelta pronto */
+  if (p.ground){ p.coy = 0.1; p.air = 1; }
+  if (p.press || (p.jbuf > 0 && p.coy > 0)){
+    if (p.coy > 0){ p.vy = -JUMP; p.jbuf = 0; p.coy = 0; p.ground = false; p.on = null; sfx.jump(); }
+    else if (p.air > 0){ /* doble salto */
+      p.air--; p.vy = -JUMP2; p.spin = 0.4; p.on = null; sfx.jump2();
+      g1Fx(p.x + p.w / 2, p.y + p.h, { n: 7, chars: ['✨'], speed: 120, g: 200 });
+    } else p.jbuf = 0.14;
+    p.press = false;
+  }
   p.vy = Math.min(p.vy + GRAV * dt, 20);
   p.x += p.vx * dt; hit = boxHit(p.x, p.y, p.w, p.h);
   if (hit){ p.x = p.vx > 0 ? hit.tx - p.w : hit.tx + 1; p.vx = 0; }
-  p.y += p.vy * dt; p.ground = false; hit = boxHit(p.x, p.y, p.w, p.h);
-  if (hit){ if (p.vy > 0){ p.y = hit.ty - p.h; p.ground = true; } else p.y = hit.ty + 1; p.vy = 0; }
-  if (p.ground && p.inv <= 0){
+  prevFeet = p.y + p.h;
+  p.y += p.vy * dt; p.ground = false; p.on = null; feet = p.y + p.h;
+  if (p.vy > 0) for (i = 0; i < L.springs.length; i++){
+    s = L.springs[i];
+    if (Math.abs(p.x + p.w / 2 - s.x) < 0.6 && feet >= s.y - 0.4 && prevFeet <= s.y + 0.05){
+      p.vy = -SPRING; p.y = s.y - 0.4 - p.h; p.air = 1; s.sq = 0.25; sprung = true; sfx.spring();
+    }
+  }
+  for (i = 0; i < L.springs.length; i++) L.springs[i].sq -= dt;
+  if (!sprung){
+    hit = boxHit(p.x, p.y, p.w, p.h);
+    if (hit){
+      if (p.vy > 0){ p.y = hit.ty - p.h; p.ground = true; }
+      else {
+        p.y = hit.ty + 1;
+        if (hit.ty >= 0) for (tx = Math.max(0, Math.floor(p.x)); tx <= Math.min(L.w - 1, Math.floor(p.x + p.w - 0.0001)); tx++) if (L.g[hit.ty][tx] === 3) g1Block(tx, hit.ty);
+      }
+      p.vy = 0;
+    }
+    if (p.vy >= 0){ /* plataformas móviles: solo se pisan desde arriba */
+      feet = p.y + p.h;
+      for (i = 0; i < L.movers.length; i++){
+        m = L.movers[i];
+        if (p.x + p.w > m.x && p.x < m.x + m.w && feet >= m.y - 0.02 && prevFeet <= m.y + 0.3){ p.y = m.y - p.h; p.vy = 0; p.ground = true; p.on = m; break; }
+      }
+    }
+  }
+  if (p.ground && !p.on && p.inv <= 0){
     var fy = Math.floor(p.y + p.h + 0.05);
     if (solid(Math.floor(p.x), fy) && solid(Math.floor(p.x + p.w), fy)){ p.sx = p.x; p.sy = p.y; }
   }
   if (p.y > ROWS + 1.5){ /* caída: sin castigo, vuelve al último suelo firme */
     p.x = p.sx; p.y = p.sy; p.vx = p.vy = 0; p.inv = 1; p.stun = 0.25;
-    sfx.hurt(); g1Say('¡Ups! Sin problema: Tiko vuelve de un salto.');
+    sfx.hurt(); g1Say(pick(['¡Ups! Sin problema: Tiko vuelve de un salto.', 'Eso fue una prueba de gravedad. Funciona.', 'Caída con estilo. Vamos otra vez.']));
   }
   pcx = p.x + p.w / 2; pcy = p.y + p.h / 2;
   for (i = 0; i < L.items.length; i++){
-    it = L.items[i];
-    if (!it.got && Math.abs(it.x - pcx) < 0.62 && Math.abs(it.y - pcy) < 0.72){
-      it.got = true; G1.got++; G1.all++; g1Hud(); g1Gain(PTS[it.k]);
-      if (it.k === 'f') sfx.collect(); else sfx.gold();
-      g1Fx(it.x, it.y, { n: 10, colors: it.k === 'f' ? ['#ff4f79', '#ffc93c', '#3fcf8e'] : ['#7ad9e8', '#ffffff', '#b8f26b'] });
-      if (G1.all % 6 === 0) g1Say(G1.msgs());
-      else if (G1.got === L.items.length) g1Say('¡Lo has recogido todo! Botiquín completo 💪');
+    it = L.items[i]; if (it.got) continue;
+    if (p.lumi > 0){ /* imán de Lumi */
+      d = Math.sqrt((it.x - pcx) * (it.x - pcx) + (it.y - pcy) * (it.y - pcy));
+      if (d < 3.2){ it.x += (pcx - it.x) * Math.min(1, dt * 7); it.y += (pcy - it.y) * Math.min(1, dt * 7); }
     }
+    if (Math.abs(it.x - pcx) < 0.62 && Math.abs(it.y - pcy) < 0.72) g1Take(it);
   }
   for (i = 0; i < L.germs.length; i++){
     g = L.germs[i]; if (g.dead) continue;
-    g.x += g.dir * 1.4 * dt;
-    if (g.x > g.max){ g.x = g.max; g.dir = -1; } else if (g.x < g.min){ g.x = g.min; g.dir = 1; }
+    if (g.fly) g.y = g.by + Math.sin(G1.t * 2 + i) * 0.8;
+    else {
+      g.x += g.dir * 1.4 * dt;
+      if (g.x > g.max){ g.x = g.max; g.dir = -1; } else if (g.x < g.min){ g.x = g.min; g.dir = 1; }
+    }
     if (Math.abs(g.x - pcx) < 0.38 + p.w / 2 && Math.abs(g.y - pcy) < 0.38 + p.h / 2){
-      if (p.vy > 0 && p.y + p.h - g.y < 0.3){
-        g.dead = true; p.vy = -10; g1Gain(20); sfx.stomp();
+      if ((p.vy > 0 && p.y + p.h - g.y < 0.3) || p.lumi > 0){
+        g.dead = true; g1Gain(20); sfx.stomp();
+        if (p.vy > 0){ p.vy = -11; p.air = 1; }
         g1Fx(g.x, g.y, { n: 16, colors: [L.d.theme.germ, '#ffffff'] });
-        g1Say('¡Fuera, germen! +20');
-      } else if (p.inv <= 0){
-        p.vx = (pcx < g.x ? -1 : 1) * 7; p.vy = -8; p.inv = 1.3; p.stun = 0.3; sfx.hurt();
-        g1Say('¡Achís! Sáltales encima para espantarlos.');
+        g1Say(pick(['¡Fuera, germen! +20', '¡Pisotón sanador! +20', 'Germen desalojado. +20', '¡Uno menos estornudando! +20']));
+      } else if (p.inv <= 0) g1Hurt(g.x, pick(['¡Achís! Sáltales encima para espantarlos.', '¡Uy, moquito! De lado no: desde arriba.']));
+    }
+  }
+  b = L.boss;
+  if (b && !b.dead){
+    if (!b.awake && pcx > b.min - 7){ b.awake = true; sfx.hurt(); g1Say('👑 ¡El Rey Resfriado! Sáltale encima 3 veces.'); }
+    if (b.awake){
+      b.inv -= dt; b.hop -= dt; b.x += b.dir * b.sp * dt;
+      if (b.x > b.max){ b.x = b.max; b.dir = -1; } else if (b.x < b.min){ b.x = b.min; b.dir = 1; }
+      if (b.hop <= 0 && b.y >= b.fy){ b.vy = -10; b.hop = rand(1.8, 2.8); }
+      b.vy += 30 * dt; b.y += b.vy * dt; if (b.y > b.fy){ b.y = b.fy; b.vy = 0; }
+      if (Math.abs(b.x - pcx) < b.r + p.w / 2 - 0.12 && Math.abs(b.y - pcy) < b.r + p.h / 2 - 0.12){
+        if (p.vy > 0 && p.y + p.h < b.y + 0.1){
+          if (b.inv <= 0){
+            b.hp--; b.inv = 1; b.sp += 0.7; g1Gain(40); sfx.stomp();
+            g1Fx(b.x, b.y, { n: 22, colors: [L.d.theme.germ, '#ffffff', '#ffc93c'] });
+            if (b.hp <= 0){
+              b.dead = true; g1Gain(100); confetti(70); sfx.fanfare();
+              g1Fx(b.x, b.y, { n: 16, chars: ['💥', '⭐', '👑'], speed: 300, g: 250 });
+              g1Say('👑💥 ¡El Rey Resfriado ha caído! El banderín ya está libre.');
+            } else g1Say(BOSS_HIT[2 - b.hp]);
+          }
+          p.vy = -13; p.air = 1;
+        } else if (p.inv <= 0 && b.inv <= 0 && p.lumi <= 0) g1Hurt(b.x, 'Al Rey no se le empuja: se le salta encima.');
       }
     }
   }
   var vw = G1.W / G1.tile, target = pcx - vw * 0.4;
   G1.cam += (target - G1.cam) * Math.min(1, dt * 8);
   G1.cam = Math.max(0, Math.min(Math.max(0, L.w - vw), G1.cam));
-  if (pcx > L.goalX - 0.3) g1Finish();
+  if (pcx > L.goalX - 0.3){
+    if (b && !b.dead){
+      p.x = L.goalX - 0.3 - p.w / 2; p.vx = 0; G1.lockT -= dt;
+      if (G1.lockT <= 0){ G1.lockT = 3; g1Say('🔒 El banderín está cerrado. Primero, el Rey Resfriado.'); }
+    } else g1Finish();
+  }
+}
+function drawGerm(sx, sy, R, color, dir, t, n){
+  var r;
+  cx.fillStyle = color; cx.strokeStyle = INK; cx.lineWidth = 3;
+  for (r = 0; r < n; r++){ cx.beginPath(); cx.arc(sx + Math.cos(r * 6.2832 / n + t * 2) * R * 1.1, sy + Math.sin(r * 6.2832 / n + t * 2) * R * 1.1, R * 0.27, 0, 6.2832); cx.fill(); cx.stroke(); }
+  cx.beginPath(); cx.arc(sx, sy, R, 0, 6.2832); cx.fill(); cx.stroke();
+  cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(sx - R * 0.36, sy - R * 0.15, R * 0.27, 0, 6.2832); cx.arc(sx + R * 0.36, sy - R * 0.15, R * 0.27, 0, 6.2832); cx.fill();
+  cx.fillStyle = INK; cx.beginPath(); cx.arc(sx - R * 0.36 + dir * R * 0.09, sy - R * 0.12, R * 0.12, 0, 6.2832); cx.arc(sx + R * 0.36 + dir * R * 0.09, sy - R * 0.12, R * 0.12, 0, 6.2832); cx.fill();
+  cx.lineWidth = 2.5; cx.beginPath(); cx.arc(sx, sy + R * 0.6, R * 0.3, 3.5, 5.9); cx.stroke();
 }
 function g1Draw(){
   if (!G1.L) return;
-  var T = G1.tile, W = G1.W, H = G1.H, L = G1.L, th = L.d.theme, p = G1.p, cam = G1.cam, oy = G1.offY, t = G1.t, x, r, i, v, sx, sy, per;
+  var T = G1.tile, W = G1.W, H = G1.H, L = G1.L, th = L.d.theme, p = G1.p, cam = G1.cam, oy = G1.offY, t = G1.t, x, r, i, v, sx, sy, per, by, b;
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
   var gr = cx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, th.sky[0]); gr.addColorStop(1, th.sky[1]);
   cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
   cx.fillStyle = th.sun; cx.beginPath(); cx.arc(W * 0.78, Math.max(T * 1.4, H * 0.2), T * 0.9, 0, 6.2832); cx.fill();
-  cx.fillStyle = 'rgba(255,255,255,.7)'; per = W + 6 * T;
+  cx.fillStyle = 'rgba(255,255,255,.6)'; per = W + 6 * T;
   for (i = 0; i < 4; i++){
     x = (((i * 5.3 * T - cam * T * 0.15) % per) + per) % per - 3 * T; sy = H * (0.1 + 0.08 * (i % 3));
     cx.beginPath(); cx.arc(x, sy, T * 0.42, 0, 6.2832); cx.arc(x + T * 0.5, sy - T * 0.18, T * 0.52, 0, 6.2832); cx.arc(x + T * 1.05, sy, T * 0.42, 0, 6.2832); cx.fill();
@@ -986,20 +1230,43 @@ function g1Draw(){
       cx.fillStyle = INK;
       if (x === 0 || L.g[r][x - 1] !== 1) cx.fillRect(sx, sy, 3, T + 1);
       if (x === L.w - 1 || L.g[r][x + 1] !== 1) cx.fillRect(sx + T - 2, sy, 3, T + 1);
-    } else {
+    } else if (v === 2){
       cx.fillStyle = '#e0a04a'; cx.fillRect(sx, sy, T, T);
       cx.fillStyle = '#c9832f'; cx.fillRect(sx, sy + T * 0.46, T, T * 0.1);
       cx.strokeStyle = INK; cx.lineWidth = 3; cx.strokeRect(sx + 1.5, sy + 1.5, T - 3, T - 3);
+    } else {
+      by = (L.bump && L.bump.tx === x && L.bump.ty === r) ? -Math.sin(Math.PI * (1 - L.bump.t / 0.18)) * T * 0.25 : 0;
+      cx.fillStyle = v === 3 ? '#ffc93c' : '#cbbd96'; cx.fillRect(sx, sy + by, T, T);
+      cx.strokeStyle = INK; cx.lineWidth = 3; cx.strokeRect(sx + 1.5, sy + by + 1.5, T - 3, T - 3);
+      if (v === 3){
+        cx.fillStyle = '#fff6e0'; cx.fillRect(sx + T * 0.16, sy + by + T * 0.14, T * 0.2, T * 0.1);
+        cx.fillStyle = INK; cx.font = 'bold ' + (T * 0.62) + 'px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+        cx.fillText('★', sx + T / 2, sy + by + T * 0.55 + Math.sin(t * 4 + x) * T * 0.03);
+      }
     }
   }
+  cx.strokeStyle = INK; cx.lineWidth = 3;
+  for (i = 0; i < L.movers.length; i++){
+    v = L.movers[i]; sx = (v.x - cam) * T; sy = oy + v.y * T;
+    cx.fillStyle = '#fff6e0'; cx.fillRect(sx, sy, v.w * T, T * 0.4); cx.strokeRect(sx + 1.5, sy + 1.5, v.w * T - 3, T * 0.4 - 3);
+    cx.fillStyle = '#ff8fab'; cx.fillRect(sx + 3, sy + 3, v.w * T - 6, T * 0.1);
+  }
+  for (i = 0; i < L.springs.length; i++){
+    v = L.springs[i]; sx = (v.x - cam) * T; sy = oy + v.y * T;
+    var sh = T * (v.sq > 0 ? 0.2 : 0.4);
+    cx.lineWidth = 3; cx.strokeStyle = INK; cx.beginPath();
+    cx.moveTo(sx - T * 0.22, sy); cx.lineTo(sx + T * 0.22, sy - sh * 0.33); cx.lineTo(sx - T * 0.22, sy - sh * 0.66); cx.lineTo(sx + T * 0.22, sy - sh); cx.stroke();
+    cx.fillStyle = '#ff4f79'; cx.fillRect(sx - T * 0.4, sy - sh - T * 0.14, T * 0.8, T * 0.16); cx.strokeRect(sx - T * 0.4, sy - sh - T * 0.14, T * 0.8, T * 0.16);
+  }
+  b = L.boss;
   /* banderín de meta */
   sx = (L.goalX - cam) * T; sy = oy + L.goalY * T;
   if (sx > -2 * T && sx < W + 2 * T){
     cx.fillStyle = INK; cx.fillRect(sx - 3, sy - T * 3, 6, T * 3);
-    cx.fillStyle = '#ff4f79'; cx.strokeStyle = INK; cx.lineWidth = 3;
+    cx.fillStyle = (b && !b.dead) ? '#9aa7ad' : '#ff4f79'; cx.strokeStyle = INK; cx.lineWidth = 3;
     cx.beginPath(); cx.moveTo(sx + 3, sy - T * 3); cx.lineTo(sx + T * 1.2 + Math.sin(t * 5) * T * 0.06, sy - T * 2.55); cx.lineTo(sx + 3, sy - T * 2.1); cx.closePath(); cx.fill(); cx.stroke();
     cx.fillStyle = '#ffc93c'; cx.beginPath(); cx.arc(sx, sy - T * 3, T * 0.16, 0, 6.2832); cx.fill(); cx.stroke();
-    cx.font = (T * 0.34) + EMOJI_FONT; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('🤍', sx + T * 0.42, sy - T * 2.55);
+    cx.font = (T * 0.34) + EMOJI_FONT; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText((b && !b.dead) ? '🔒' : '🤍', sx + T * 0.42, sy - T * 2.55);
   }
   cx.font = (T * 0.62) + EMOJI_FONT; cx.textAlign = 'center'; cx.textBaseline = 'middle';
   for (i = 0; i < L.items.length; i++){
@@ -1011,23 +1278,41 @@ function g1Draw(){
     v = L.germs[i]; if (v.dead) continue;
     sx = (v.x - cam) * T; if (sx < -T || sx > W + T) continue;
     sy = oy + v.y * T + Math.sin(t * 8 + i) * T * 0.04;
-    cx.fillStyle = th.germ; cx.strokeStyle = INK; cx.lineWidth = 3;
-    for (r = 0; r < 8; r++){ cx.beginPath(); cx.arc(sx + Math.cos(r * 0.785 + t * 2) * T * 0.36, sy + Math.sin(r * 0.785 + t * 2) * T * 0.36, T * 0.09, 0, 6.2832); cx.fill(); cx.stroke(); }
-    cx.beginPath(); cx.arc(sx, sy, T * 0.33, 0, 6.2832); cx.fill(); cx.stroke();
-    cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(sx - T * 0.12, sy - T * 0.05, T * 0.09, 0, 6.2832); cx.arc(sx + T * 0.12, sy - T * 0.05, T * 0.09, 0, 6.2832); cx.fill();
-    cx.fillStyle = INK; cx.beginPath(); cx.arc(sx - T * 0.12 + v.dir * T * 0.03, sy - T * 0.04, T * 0.04, 0, 6.2832); cx.arc(sx + T * 0.12 + v.dir * T * 0.03, sy - T * 0.04, T * 0.04, 0, 6.2832); cx.fill();
-    cx.lineWidth = 2.5; cx.beginPath(); cx.arc(sx, sy + T * 0.2, T * 0.1, 3.5, 5.9); cx.stroke();
+    if (v.fly){ /* alitas */
+      cx.fillStyle = 'rgba(255,255,255,.85)'; cx.strokeStyle = INK; cx.lineWidth = 2;
+      var fl = Math.sin(t * 22) * T * 0.1;
+      cx.beginPath(); cx.ellipse(sx - T * 0.42, sy - T * 0.2 + fl, T * 0.24, T * 0.12, -0.5, 0, 6.2832); cx.fill(); cx.stroke();
+      cx.beginPath(); cx.ellipse(sx + T * 0.42, sy - T * 0.2 + fl, T * 0.24, T * 0.12, 0.5, 0, 6.2832); cx.fill(); cx.stroke();
+    }
+    drawGerm(sx, sy, T * 0.33, th.germ, v.dir, t, 8);
+  }
+  if (b && !b.dead){
+    sx = (b.x - cam) * T; sy = oy + b.y * T;
+    if (sx > -2 * T && sx < W + 2 * T && !(b.inv > 0 && Math.floor(t * 14) % 2)){
+      drawGerm(sx, sy, T * b.r * 0.82, th.germ, b.dir, t, 12);
+      cx.font = (T * 0.7) + EMOJI_FONT; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('👑', sx, sy - T * b.r * 1.05);
+      cx.font = (T * 0.3) + EMOJI_FONT; cx.fillText(['', '💚', '💚💚', '💚💚💚'][b.hp], sx, sy - T * b.r * 1.6);
+    }
   }
   if (!(p.inv > 0 && Math.floor(t * 14) % 2)){
     var pw = T * 1.05, ph = T * 1.22;
     cx.save();
     cx.translate((p.x + p.w / 2 - cam) * T, oy + (p.y + p.h) * T + 1);
+    if (p.lumi > 0){
+      cx.strokeStyle = 'rgba(255,243,168,' + (p.lumi < 2 ? 0.35 + 0.35 * Math.sin(t * 20) : 0.8) + ')'; cx.lineWidth = 4;
+      cx.beginPath(); cx.arc(0, -ph * 0.5, T * 0.85 + Math.sin(t * 6) * T * 0.04, 0, 6.2832); cx.stroke();
+    }
     cx.scale(p.face, 1);
-    if (p.ground && Math.abs(p.vx) > 0.6) cx.rotate(Math.sin(t * 18) * 0.09);
+    if (p.spin > 0){ cx.translate(0, -ph * 0.5); cx.rotate((1 - p.spin / 0.4) * 6.2832); cx.translate(0, ph * 0.5); }
+    else if (p.ground && Math.abs(p.vx) > 0.6) cx.rotate(Math.sin(t * 18) * 0.09);
     else if (!p.ground) cx.scale(0.94, 1.06);
     if (tikoReady) cx.drawImage(tikoImg, -pw / 2, -ph, pw, ph);
     else { cx.fillStyle = '#ff8a3d'; cx.strokeStyle = INK; cx.lineWidth = 3; cx.beginPath(); cx.arc(0, -T * 0.45, T * 0.42, 0, 6.2832); cx.fill(); cx.stroke(); }
     cx.restore();
+    if (p.lumi > 0 && lumiReady){
+      sx = (p.x + p.w / 2 - cam) * T + Math.cos(t * 3) * T * 0.95; sy = oy + (p.y + p.h) * T - ph * 0.75 + Math.sin(t * 3) * T * 0.3;
+      cx.drawImage(lumiImg, sx - T * 0.26, sy - T * 0.35, T * 0.52, T * 0.7);
+    }
   }
 }
 function g1Tick(ts){
@@ -1039,12 +1324,12 @@ function g1Tick(ts){
   G1.raf = requestAnimationFrame(g1Tick);
 }
 /* --- Controles: teclado y mando táctil --- */
-function g1Jump(){ if (G1.on && G1.p) G1.p.jbuf = 0.14; }
+function g1Jump(){ if (G1.on && G1.p) G1.p.press = true; }
 document.addEventListener('keydown', function(e){
   var k = e.key;
   if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.l = true;
   else if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.r = true;
-  else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' '){ if (!e.repeat) g1Jump(); keys.j = true; }
+  else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' '){ if (!e.repeat) g1Jump(); }
   else return;
   if (current === 'g1' && G1.on) e.preventDefault();
 });
@@ -1052,9 +1337,8 @@ document.addEventListener('keyup', function(e){
   var k = e.key;
   if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.l = false;
   if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.r = false;
-  if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') keys.j = false;
 });
-window.addEventListener('blur', function(){ keys.l = keys.r = keys.j = false; });
+window.addEventListener('blur', function(){ keys.l = keys.r = false; });
 (function(){
   var move = $('#padMove'), bl = $('#padL'), br = $('#padR'), jump = $('#padJ');
   function setMove(e){
@@ -1066,28 +1350,29 @@ window.addEventListener('blur', function(){ keys.l = keys.r = keys.j = false; })
   move.addEventListener('pointerdown', function(e){ e.preventDefault(); try { move.setPointerCapture(e.pointerId); } catch (_) {} audio(); setMove(e); });
   move.addEventListener('pointermove', function(e){ if (keys.l || keys.r) setMove(e); });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(n){ move.addEventListener(n, endMove); });
-  jump.addEventListener('pointerdown', function(e){ e.preventDefault(); try { jump.setPointerCapture(e.pointerId); } catch (_) {} audio(); keys.j = true; jump.classList.add('down'); g1Jump(); });
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(n){ jump.addEventListener(n, function(){ keys.j = false; jump.classList.remove('down'); }); });
+  jump.addEventListener('pointerdown', function(e){ e.preventDefault(); audio(); jump.classList.add('down'); g1Jump(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(n){ jump.addEventListener(n, function(){ jump.classList.remove('down'); }); });
   [move, jump].forEach(function(el){ el.addEventListener('contextmenu', function(e){ e.preventDefault(); }); });
 })();
 $('#g1play').addEventListener('click', function(){ sfx.click(); g1Go(); });
-$('#g1next').addEventListener('click', function(){ sfx.click(); g1Load(1); g1Go(); });
+$('#g1next').addEventListener('click', function(){ sfx.click(); g1Load(G1.lvl + 1); g1Go(); });
 $('#g1again').addEventListener('click', function(){ sfx.click(); g1Reset(); g1Go(); });
-document.addEventListener('visibilitychange', function(){ G1.last = 0; keys.l = keys.r = keys.j = false; });
+document.addEventListener('visibilitychange', function(){ G1.last = 0; keys.l = keys.r = false; });
+if (location.hash === '#test') window.__g1 = { G1: G1, keys: keys, jump: g1Jump };
 
 /* ================= Minijuego 2: Cajas sorpresa ================= */
 var SURPRISES = [];
-T.chiste.forEach(function(m){ SURPRISES.push({ tag: 'Chiste', ico: '🤡', m: m, fx: 'laugh' }); });
+T.chiste.forEach(function(m){ SURPRISES.push({ tag: 'Chiste malo', ico: '🤡', m: m, fx: 'laugh' }); });
 T.bonito.forEach(function(m){ SURPRISES.push({ tag: 'Mensaje bonito', ico: '💌', m: m, fx: 'hearts' }); });
-T.animo.forEach(function(m){ SURPRISES.push({ tag: 'Frase motivadora', ico: '💪', m: m, fx: 'stars' }); });
+T.animo.forEach(function(m){ SURPRISES.push({ tag: 'Dosis de ánimo', ico: '💪', m: m, fx: 'stars' }); });
 T.permiso.forEach(function(m){ SURPRISES.push({ tag: 'Permiso oficial', ico: '📜', m: m, fx: 'stars' }); });
 T.abrazo.forEach(function(m){ SURPRISES.push({ tag: 'Abrazo virtual', ico: '🤗', m: m, fx: 'hugs' }); });
-SURPRISES.push({ tag: 'Sorpresa divertida', ico: '🎉', m: T.sorpresa[0], fx: 'confetti' });
-SURPRISES.push({ tag: 'Sorpresa divertida', ico: '🍓', m: T.sorpresa[1], fx: 'fruits' });
-SURPRISES.push({ tag: 'Sorpresa divertida', ico: '💖', m: T.sorpresa[2], fx: 'heartrain' });
-SURPRISES.push({ tag: 'Sorpresa divertida', ico: '🦜', m: T.sorpresa[3], fx: 'parrots' });
-SURPRISES.push({ tag: 'Sorpresa divertida', ico: '🌈', m: T.sorpresa[4], fx: 'confetti' });
-var surpriseBag = makeBag(SURPRISES), cratesEl = $('#crates'), revealEl = $('#reveal'), g2opened = 0;
+T.vale.forEach(function(m){ SURPRISES.push({ tag: 'Vale canjeable', ico: '🎟️', m: m, fx: 'stars' }); });
+['confetti', 'fruits', 'heartrain', 'parrots', 'confetti'].forEach(function(f, i){
+  SURPRISES.push({ tag: 'Sorpresa', ico: ['🎉', '🍓', '💖', '🦜', '🌈'][i], m: T.sorpresa[i], fx: f });
+});
+var surpriseBag = makeBag(SURPRISES), megaBag = makeBag(T.mega), cratesEl = $('#crates'), revealEl = $('#reveal'),
+  chestEl = $('#chest'), chestBar = $('#chestBar'), chestTxt = $('#chestTxt'), g2opened = 0, chestHits = 0;
 function playFx(kind, el){
   var c = el ? centerOf(el) : { x: innerWidth / 2, y: innerHeight / 2 };
   if (kind === 'confetti') confetti();
@@ -1106,57 +1391,122 @@ function setReveal(el, tag, msg){
   retrigger(el, 'new');
 }
 function g2Deal(){
-  g2opened = 0; cratesEl.innerHTML = '';
+  var jumper = Math.floor(Math.random() * 6);
+  g2opened = 0; chestHits = 0; cratesEl.innerHTML = '';
+  chestEl.hidden = true; chestEl.disabled = false; chestEl.classList.remove('open'); chestBar.style.width = '0'; chestTxt.textContent = '¡Dale 5 golpes para abrirlo!';
   for (var i = 0; i < 6; i++){
     var b = document.createElement('button');
     b.className = 'crate'; b.setAttribute('aria-label', 'Caja sorpresa ' + (i + 1));
-    b.innerHTML = '<span class="knot">★</span><span class="prize"></span>';
-    b.addEventListener('click', g2Open);
+    b.innerHTML = '<span class="knot">★</span><span class="crack"></span><span class="prize"></span>';
+    b._hp = 2; b._jump = i === jumper;
+    b.addEventListener('click', g2Tap);
     cratesEl.appendChild(b);
   }
-  $('#g2hint').textContent = S.done.g2 ? 'Toca las cajas que quieras. Siempre sale algo distinto.' : 'Toca una caja. Abre 3 para superar el reto.';
+  $('#g2hint').textContent = S.done.g2 ? 'Dos golpes por caja. Siempre sale algo distinto.' : 'Cada caja aguanta 2 golpes. Abre 3 para superar el reto.';
 }
-function g2Open(e){
-  var b = e.currentTarget;
+function g2Tap(e){
+  var b = e.currentTarget, c = centerOf(b);
   if (b.classList.contains('open')) return;
+  if (b._jump){ /* la caja saltarina se cambia de sitio una vez */
+    b._jump = false;
+    var others = $$('.crate', cratesEl).filter(function(o){ return o !== b; }), o = pick(others), ph = document.createElement('span');
+    cratesEl.replaceChild(ph, b); cratesEl.replaceChild(b, o); cratesEl.replaceChild(o, ph);
+    sfx.jump2();
+    setReveal(revealEl, '🐸 ¡Caja saltarina!', 'Esta caja tiene vida propia y se cambió de sitio. Atrápala otra vez.');
+    return;
+  }
+  b._hp--;
+  if (b._hp > 0){
+    b.classList.add('cracked'); retrigger(b, 'hit'); sfx.stomp();
+    burst(c.x, c.y, { n: 7, colors: ['#e0a04a', '#c9832f', '#fff6e0'] });
+    return;
+  }
   var s = surpriseBag();
-  b.classList.add('open'); b.disabled = true;
+  b.classList.remove('hit'); b.classList.add('open'); b.disabled = true;
   $('.prize', b).textContent = s.ico;
   setReveal(revealEl, s.tag, s.m);
   sfx.open(); addPoints(15);
-  burst(centerOf(b).x, centerOf(b).y, { n: 12 });
+  burst(c.x, c.y, { n: 12 });
   playFx(s.fx, b);
   g2opened++;
-  if (g2opened === 3 && completeGame('g2')) $('#g2hint').textContent = '¡Reto superado! Puedes seguir abriendo cajas.';
-  else if (g2opened === 6) $('#g2hint').textContent = '¡Todas abiertas! Pide cajas nuevas cuando quieras.';
+  if (g2opened === 3 && completeGame('g2')) $('#g2hint').textContent = '¡Reto superado! Dicen que si abres las 6 aparece algo dorado…';
+  else if (g2opened === 6){
+    chestEl.hidden = false; sfx.magic();
+    $('#g2hint').textContent = '¡Ha aparecido el COFRE DORADO! 👇';
+  }
 }
+chestEl.addEventListener('click', function(){
+  var c = centerOf(chestEl);
+  chestHits++; chestBar.style.width = Math.min(100, chestHits * 20) + '%';
+  retrigger(chestEl, 'hit'); sfx.stomp();
+  burst(c.x, c.y, { n: 8, colors: ['#ffc93c', '#fff3a8', '#ffffff'] });
+  if (chestHits < 5) return;
+  chestEl.classList.remove('hit'); chestEl.classList.add('open'); chestEl.disabled = true; chestTxt.textContent = '¡Abierto! Pide cajas nuevas para otro cofre.';
+  setReveal(revealEl, '👑 Cofre dorado', megaBag());
+  addPoints(60); sfx.fanfare(); confetti(); rain(['⭐', '👑', '💛', '🍓'], 18);
+});
 $('#g2again').addEventListener('click', function(){ sfx.click(); g2Deal(); setReveal(revealEl, '', '¡Cajas recién llegadas de la selva! 📦'); });
 
 /* ================= Minijuego 3: El poder de la máscara ================= */
-var maskBtn = $('#mask'), maskMsg = $('#maskMsg'), gemsEl = $('#gems'), maskBag = makeBag(T.mask), g3power = 0;
+var maskBtn = $('#mask'), maskMsg = $('#maskMsg'), gemsEl = $('#gems'), zone = $('#maskZone'), maskBag = makeBag(T.mask), badBag = makeBag(T.bad),
+  g3power = 0, g3timer = 0, g3busy = false;
+var G3_HINT = 'Revienta 5 malestares antes de que lleguen a Lumi. Y tócala a ella para oír lo que opina.';
 function g3Paint(){
   gemsEl.innerHTML = '';
   for (var i = 0; i < 5; i++){ var g = document.createElement('span'); g.className = 'gem' + (i < g3power ? ' on' : ''); gemsEl.appendChild(g); }
 }
-function g3Reset(){
-  g3power = 0; g3Paint();
-  $('#g3hint').textContent = 'Esta es Lumi, la máscara guardiana. Tócala para recibir su poder.';
+function g3Clear(){ $$('.baddie', zone).forEach(function(el){ clearTimeout(el._t); el.remove(); }); }
+function g3Spawn(){
+  if (current !== 'g3' || g3busy || $$('.baddie', zone).length >= 4) return;
+  var el = document.createElement('button'), ico = document.createElement('span'), name = badBag(),
+    R = zone.clientWidth / 2, a = rand(0, 6.2832), sx = Math.cos(a) * R * 0.86, sy = Math.sin(a) * R * 0.86, dur = rand(5, 7.5);
+  el.className = 'baddie'; el.setAttribute('aria-label', 'Reventar: ' + name);
+  ico.textContent = '🦠'; el.appendChild(ico); el.appendChild(document.createTextNode(name));
+  el.style.transform = 'translate(' + sx + 'px,' + sy + 'px)';
+  zone.appendChild(el); void el.offsetWidth;
+  el.style.transition = 'transform ' + dur + 's linear';
+  el.style.transform = 'translate(' + (sx * 0.48) + 'px,' + (sy * 0.48) + 'px)';
+  el._t = setTimeout(function(){ /* llegó hasta Lumi: ella se encarga, sin castigo */
+    if (!el.parentNode) return;
+    var c = centerOf(el); el.remove();
+    burst(c.x, c.y, { n: 6, colors: ['#fff3a8', '#ffc93c'] });
+    $('#g3hint').textContent = 'Lumi espantó sola a «' + name + '». Tú, tranquila.';
+  }, dur * 1000);
+  el.addEventListener('click', function(){ g3Pop(el, name); });
 }
+function g3Pop(el, name){
+  if (!el.parentNode) return;
+  var c = centerOf(el);
+  clearTimeout(el._t); el.remove();
+  burst(c.x, c.y, { n: 10, chars: ['💥', '✨'], speed: 220, g: 200 }); sfx.stomp(); addPoints(10);
+  $('#g3hint').textContent = pick(['¡Fuera, ', '¡Largo de aquí, ', '¡Hasta nunca, ', '¡Adiós, ']) + name.toLowerCase() + '!';
+  if (g3busy) return;
+  g3power++; g3Paint();
+  if (g3power >= 5) g3Wave();
+}
+function g3Wave(){
+  var c = centerOf(maskBtn);
+  g3busy = true; g3Clear(); retrigger(zone, 'wave'); retrigger(maskBtn, 'zap'); sfx.magic();
+  burst(c.x, c.y, { n: 26, chars: ['✨', '⭐', '💫'], speed: 380, g: 40 });
+  setReveal(maskMsg, '🛡️ Onda protectora', maskBag());
+  $('#g3hint').textContent = '¡Escudo al máximo! Ningún malestar pasa de aquí.';
+  if (!completeGame('g3')){ confetti(50); sfx.win(); }
+  setTimeout(function(){
+    g3power = 0; g3Paint(); g3busy = false;
+    if (current === 'g3') $('#g3hint').textContent = 'Siguen llegando… Revienta 5 más para otra onda.';
+  }, 2200);
+}
+function g3Stop(){ clearInterval(g3timer); g3Clear(); }
+function g3Start(){ g3Stop(); g3timer = setInterval(g3Spawn, 1300); setTimeout(g3Spawn, 350); }
+function g3Reset(){ g3power = 0; g3busy = false; g3Paint(); $('#g3hint').textContent = G3_HINT; }
 maskBtn.addEventListener('click', function(){
   var c = centerOf(maskBtn);
   setReveal(maskMsg, 'Lumi dice', maskBag());
-  retrigger(maskBtn, 'zap'); sfx.magic(); addPoints(10);
-  burst(c.x, c.y, { n: 18, chars: ['✨', '⭐', '💫'], speed: 320, g: 60 });
-  burst(c.x, c.y, { n: 16, colors: ['#fff3a8', '#ffc93c', '#ffffff'], speed: 300, g: 100 });
-  if (g3power < 5){
-    g3power++; g3Paint();
-    if (g3power === 5){
-      $('#g3hint').textContent = '¡Escudo protector al máximo! Lumi te acompaña.';
-      if (!completeGame('g3')){ confetti(50); sfx.win(); }
-    }
-  }
+  retrigger(maskBtn, 'zap'); sfx.magic(); addPoints(5);
+  burst(c.x, c.y, { n: 14, chars: ['✨', '⭐', '💫'], speed: 300, g: 60 });
+  burst(c.x, c.y, { n: 12, colors: ['#fff3a8', '#ffc93c', '#ffffff'], speed: 280, g: 100 });
 });
-$('#g3again').addEventListener('click', function(){ sfx.click(); g3Reset(); setReveal(maskMsg, '', 'Poder recargado. Lumi está lista otra vez ✨'); });
+$('#g3again').addEventListener('click', function(){ sfx.click(); g3Reset(); g3Clear(); setReveal(maskMsg, '', 'Escudo a cero. Lumi estira el cuello (es un decir) y vuelve a empezar. ✨'); });
 
 /* ================= Minijuego 4: Giro de la suerte ================= */
 var SEGS = [
@@ -1167,51 +1517,110 @@ var SEGS = [
   { ico: '📜', l1: 'Permiso', l2: 'absurdo',  tag: 'Un permiso absurdo',          c: '#ffb36b', bag: makeBag(T.permiso),  fx: 'stars' },
   { ico: '🍀', l1: 'Buena',   l2: 'suerte',   tag: 'Dosis extra de buena suerte', c: '#8ff0c0', bag: makeBag(T.suerte),   fx: 'clover' }
 ];
-var wheel = $('#wheel'), spinBtn = $('#spinBtn'), wheelMsg = $('#wheelMsg'), pointerEl = $('#pointer'), rot = 0, spinning = false;
+var wheel = $('#wheel'), spinBtn = $('#spinBtn'), wheelMsg = $('#wheelMsg'), pointerEl = $('#pointer'), albumEl = $('#album'), g4hint = $('#g4hint'),
+  rot = 0, omega = 0, spinning = false, wRaf = 0, wLast = 0, lastSeg = 0, drag = null;
 (function buildWheel(){
   var R = 100, html = '<circle r="103" fill="#17323a"/>';
-  var pt = function(deg){ var a = deg * Math.PI / 180; return (R * Math.sin(a)).toFixed(2) + ' ' + (-R * Math.cos(a)).toFixed(2); };
+  var pt = function(deg, k){ var a = deg * Math.PI / 180; return (R * k * Math.sin(a)).toFixed(2) + ' ' + (-R * k * Math.cos(a)).toFixed(2); };
   SEGS.forEach(function(s, i){
-    html += '<path d="M0 0L' + pt(i * 60) + 'A100 100 0 0 1 ' + pt(i * 60 + 60) + 'Z" fill="' + s.c + '" stroke="#17323a" stroke-width="2.5"/>';
+    var peg = pt(i * 60, 0.96).split(' ');
+    html += '<path d="M0 0L' + pt(i * 60, 1) + 'A100 100 0 0 1 ' + pt(i * 60 + 60, 1) + 'Z" fill="' + s.c + '" stroke="#17323a" stroke-width="2.5"/>';
     html += '<g transform="rotate(' + (i * 60 + 30) + ')" text-anchor="middle" fill="#17323a">' +
       '<text y="-66" font-size="20">' + s.ico + '</text>' +
       '<text y="-48" font-size="9.5" font-family="Lilita One,Trebuchet MS,sans-serif">' + s.l1 + '</text>' +
       '<text y="-37.5" font-size="9.5" font-family="Lilita One,Trebuchet MS,sans-serif">' + s.l2 + '</text></g>';
-    html += '<circle cx="' + pt(i * 60).split(' ')[0] * 0.96 + '" cy="' + pt(i * 60).split(' ')[1] * 0.96 + '" r="3" fill="#fff6e0" stroke="#17323a" stroke-width="1.5"/>';
+    html += '<circle cx="' + peg[0] + '" cy="' + peg[1] + '" r="3" fill="#fff6e0" stroke="#17323a" stroke-width="1.5"/>';
   });
   wheel.innerHTML = html;
-  wheel.style.transform = "rotate(0deg)";
+  wheel.style.transform = 'rotate(0deg)';
 })();
-function spin(){
-  if (spinning) return;
-  spinning = true; spinBtn.disabled = true;
-  var i = Math.floor(Math.random() * SEGS.length);
-  /* El puntero está arriba: giramos hasta que el centro del sector i (± margen) quede bajo él */
-  var offset = 360 - (i * 60 + 30) + rand(-23, 23);
-  rot = Math.ceil(rot / 360) * 360 + 360 * 5 + offset;
-  wheel.style.transform = 'rotate(' + rot + 'deg)';
-  setReveal(wheelMsg, '', 'Girando, girando… 🌀');
-  for (var k = 0; k < 26; k++){
-    var d = 4 * Math.pow(k / 26, 2);
-    sfx.tick(d);
-    setTimeout(function(){ retrigger(pointerEl, 'tick'); }, d * 1000);
-  }
-  setTimeout(function(){
-    var s = SEGS[i];
-    spinning = false; spinBtn.disabled = false; spinBtn.textContent = '🎡 ¡GIRAR OTRA VEZ!';
-    setReveal(wheelMsg, s.ico + ' ' + s.tag, s.bag());
-    wheelMsg.setAttribute('data-last', i);
-    addPoints(20);
-    if (s.fx === 'clover') rain(['🍀', '⭐', '✨'], 18); else playFx(s.fx, wheelMsg);
-    if (!completeGame('g4')) sfx.win();
-  }, 4350);
+function paintAlbum(){
+  albumEl.innerHTML = '';
+  SEGS.forEach(function(s, i){
+    var d = document.createElement('span');
+    d.className = 'slot' + (S.album[i] ? ' on' : ''); d.textContent = s.ico; d.title = s.tag;
+    albumEl.appendChild(d);
+  });
 }
-spinBtn.addEventListener('click', spin);
-wheel.addEventListener('click', spin);
+function setRot(){
+  wheel.style.transform = 'rotate(' + rot + 'deg)';
+  var s = Math.floor(rot / 60);
+  if (s !== lastSeg){ lastSeg = s; sfx.tick(0); retrigger(pointerEl, 'tick'); } /* un "clac" por cada clavija */
+}
+function launch(v){
+  if (spinning) return;
+  spinning = true; omega = v; spinBtn.disabled = true;
+  setReveal(wheelMsg, '', 'Girando, girando… 🌀');
+  wLast = 0; wRaf = requestAnimationFrame(wheelTick);
+}
+function wheelTick(ts){
+  var dt = Math.min(0.05, (ts - (wLast || ts)) / 1000); wLast = ts;
+  rot += omega * dt;
+  omega *= Math.exp(-0.85 * dt); /* rozamiento: se frena sola y cae donde caiga */
+  if (Math.abs(omega) < 70) omega -= (omega > 0 ? 1 : -1) * 45 * dt;
+  setRot();
+  if (Math.abs(omega) < 8) wheelDone(); else wRaf = requestAnimationFrame(wheelTick);
+}
+function wheelDone(){
+  var a = ((rot % 360) + 360) % 360, i = Math.floor(((360 - a) % 360) / 60) % 6, s = SEGS[i], isNew = !S.album[i], left;
+  spinning = false; omega = 0; spinBtn.disabled = false; spinBtn.textContent = '🎡 ¡OTRA VEZ!';
+  setReveal(wheelMsg, s.ico + ' ' + s.tag, s.bag());
+  wheelMsg.setAttribute('data-last', i);
+  addPoints(20);
+  if (s.fx === 'clover') rain(['🍀', '⭐', '✨'], 18); else playFx(s.fx, wheelMsg);
+  S.album[i] = true; save(); paintAlbum();
+  left = S.album.filter(function(x){ return !x; }).length;
+  if (isNew && left === 0){
+    addPoints(100); giveBadge('alb'); confetti();
+    g4hint.textContent = '¡Álbum completo! Los 6 premios son tuyos. La suerte te tiene fichada.';
+  } else g4hint.textContent = left ? (isNew ? '¡Premio nuevo! ' : 'Ese ya lo tenías. ') + 'Te falta' + (left === 1 ? ' 1 premio' : 'n ' + left + ' premios') + ' para completar el álbum.'
+    : 'Álbum completo. Puedes seguir girando por puro gusto.';
+  if (!completeGame('g4')) sfx.win();
+}
+function wheelAngle(e){
+  var r = wheel.getBoundingClientRect();
+  return Math.atan2(e.clientX - (r.left + r.width / 2), -(e.clientY - (r.top + r.height / 2))) * 180 / Math.PI;
+}
+wheel.addEventListener('pointerdown', function(e){
+  if (spinning) return;
+  e.preventDefault(); audio();
+  try { wheel.setPointerCapture(e.pointerId); } catch (_) {}
+  drag = { a: wheelAngle(e), t: performance.now(), v: 0, moved: 0 };
+});
+wheel.addEventListener('pointermove', function(e){
+  if (!drag) return;
+  var a = wheelAngle(e), d = a - drag.a, now = performance.now(), dt = Math.max(1, now - drag.t) / 1000;
+  if (d > 180) d -= 360; if (d < -180) d += 360;
+  rot += d; setRot();
+  drag.v = drag.v * 0.5 + (d / dt) * 0.5; drag.moved += Math.abs(d); drag.a = a; drag.t = now;
+});
+function wheelRelease(){
+  if (!drag) return;
+  var v = drag.v, moved = drag.moved, idle = performance.now() - drag.t;
+  drag = null;
+  if (moved < 4) launch(rand(900, 1500));
+  else if (idle < 120 && Math.abs(v) > 200) launch((v > 0 ? 1 : -1) * Math.max(520, Math.min(1900, Math.abs(v) * 1.15)));
+  else g4hint.textContent = '¡Con más ganas! Dale un buen empujón a la ruleta.';
+}
+wheel.addEventListener('pointerup', wheelRelease);
+wheel.addEventListener('pointercancel', wheelRelease);
+spinBtn.addEventListener('click', function(){ launch(rand(900, 1500) * (Math.random() < 0.15 ? -1 : 1)); });
+
+/* ================= Secreto del mapa: cosquillas a Tiko ================= */
+var tikoBtn = $('#tikoBtn'), tickleBag = makeBag(T.tickle);
+tikoBtn.addEventListener('click', function(){
+  var c = centerOf(tikoBtn);
+  retrigger(tikoBtn, 'boing'); sfx.jump2();
+  burst(c.x, c.y, { n: 6, chars: ['✨', '🧡'], speed: 160, g: 200 });
+  S.tickles = (S.tickles || 0) + 1; save();
+  hubBubble.textContent = S.tickles === 7 ? '¡Ja, ja, ja! Vale, vale, me rindo. Toma: una insignia secreta por pesada.' : tickleBag();
+  retrigger(hubBubble, 'swap');
+  if (S.tickles >= 7) giveBadge('cos');
+});
 
 /* ================= Arranque ================= */
 window.addEventListener('resize', function(){ fxSize(); if (current === 'g1'){ g1Measure(); g1Draw(); } });
-paintSound(); paintBadges(); paintHUD(); g2Deal(); g3Reset();
+paintSound(); paintBadges(); paintHUD(); g2Deal(); g3Reset(); paintAlbum();
 if (doneCount() > 0 || S.points > 0){
   $('#startBtn').textContent = '¡CONTINUAR AVENTURA!';
 }
